@@ -1,23 +1,27 @@
-# Placeholder. At release, name this file after the version and set version and date.
+# Placeholder. At release, name this file after the version, set version and date, fill in the GrapheneOS release
+# and check the patch level and the Vanadium version against it.
 # DATE is not valid TOML, so the site does not build until then.
-# Lists the changes on the primary branches since the 2026111400 release, as of 2026-12-03.
+# Lists the changes on the android17-qpr2 branches since the 2026111400 release, as of 2026-12-04.
 version = "VERSION"
 date = DATE
 channels = ["stable", "beta", "alpha"]
 notes = '''
 Changes since the 2026111400 release:
 
-- Based on GrapheneOS 2026113000.
+- Based on Android 17 QPR2 and GrapheneOS GRAPHENEOS_RELEASE, with the 2026-12-05 Android security patch level.
+- The system's TLS, which apps and private DNS use, offers a hybrid post-quantum key exchange (X25519MLKEM768). With servers that support it, traffic recorded today stays protected against future quantum computers.
 - Fairphone 6: firmware and vendor files from Fairphone's 17.43.0 release, with the 2026-11-05 security patch level. The display code moves to the matching Qualcomm release.
 - Fairphone 6: the kernel moves to Linux 6.18.65, which brings the fixes of every Linux release since 6.18.39.
+- Fairphone 6: the kernel takes four network fixes from newer Linux releases, for CVE-2026-143136, CVE-2026-143152, CVE-2026-143201 and CVE-2026-143240.
+- Fairphone 6: the kernel no longer loads mac80211, a Wi-Fi module the phone's Wi-Fi does not use, so its bugs cannot be reached.
 - Fairphone 6: the kernel lays out its internal structures in a random order for each build. Memory bugs become harder to exploit, because an attacker no longer knows where a field sits.
 - Fairphone 6: protected virtual machines are on. The phone sets memory aside for them at start, and the hypervisor keeps that memory out of reach of Android and the kernel.
   - Images that apps hand to the system are decoded in a protected virtual machine. That covers notification and shortcut icons, widgets, the share sheet, thumbnails, the photo picker and the media scanner. A malicious image can no longer reach the system or the media provider.
   - SD cards and USB drives are read, checked, repaired and formatted in a protected virtual machine. A damaged or malicious card can no longer reach the kernel or the storage service.
   - A new SD card or USB drive put in while the phone is locked waits until you unlock the phone, so a card cannot reach a locked phone.
   - SD cards can no longer be set up as internal storage. Formatting and erasing a card ask for your consent and work only on the card you confirmed.
-- 22 more fixes and backports, 100 in all. The [patch repository](https://github.com/DiamaneOS/platform_patches) lists them:
-  - In the Android framework, for example in screen capture consent, accessibility events, audio routing, companion device dialogs, the lock screen and activity drags between apps. They tighten what one app can do to another app or to the system.
+- 19 more fixes and backports, 69 in all. Android 17 QPR2 and GrapheneOS now include 31 of the earlier ones themselves. The [patch repository](https://github.com/DiamaneOS/platform_patches) lists the rest:
+  - In the Android framework, for example in screen capture consent, accessibility events, audio routing and companion device dialogs. They tighten what one app can do to another app or to the system.
   - Bluetooth: an app's media service no longer receives Bluetooth's own rights, and a closed hands-free link cancels its service search.
   - AAC audio decoding handles malformed streams safely.
   - Certificates: the misissued Google certificates for Uganda and the compromised eMudhra intermediates are blocked. Certificate installs match the use you picked.
@@ -37,6 +41,7 @@ Changes since the 2026111400 release:
 - Fairphone 6: Fairphone Camera shows its own name on the home screen. It showed "Camera" before.
 - About phone names the firmware's maker and shows its version in Fairphone's format.
 - Fixes:
+  - Fairphone 6: Bluetooth turns on again after the phone slept with it on. It could fail until a restart before, and the phone could stop going to sleep.
   - App names and icons update right after a system overlay changes. Some showed an old name until a restart.
   - On the lock screen, the battery lines up with the unlocked status bar. A gap was left where the user picture was hidden.
   - The notification icons at the bottom of the lock screen take the lock screen's colour, also after a relock, and no lone overflow dot shows.
