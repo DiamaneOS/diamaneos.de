@@ -24,7 +24,7 @@ lede: "What does not work, or is not verified, on the supported devices."
 
 ## Updates
 
-- **Behind GrapheneOS.** DiamaneOS follows one GrapheneOS release at a time. The [source manifest](https://github.com/DiamaneOS/platform_manifest/tree/android17) names it.
+- **Behind GrapheneOS.** DiamaneOS follows one GrapheneOS release at a time. The [source manifest](https://github.com/DiamaneOS/platform_manifest/tree/android17-qpr2) names it.
 
 ## Mobile network
 

@@ -37,11 +37,11 @@ Make a directory for the source, then initialise it from the [manifest repositor
 ```sh
 mkdir -p ~/diamaneos
 cd ~/diamaneos
-repo init -u https://github.com/DiamaneOS/platform_manifest.git -b android17
+repo init -u https://github.com/DiamaneOS/platform_manifest.git -b android17-qpr2
 repo sync -j8
 ```
 
-- The [DiamaneOS manifest](https://github.com/DiamaneOS/platform_manifest/tree/android17) takes GrapheneOS and AOSP projects at the exact commits of the GrapheneOS release it is based on. It adds the device projects and the DiamaneOS forks.
+- The [DiamaneOS manifest](https://github.com/DiamaneOS/platform_manifest/tree/android17-qpr2) takes GrapheneOS and AOSP projects at the exact commits of the GrapheneOS release it is based on. It adds the device projects and the DiamaneOS forks.
 - The build tools come with the source at `tools/diamaneos`. Run them from there, so the tools match the source.
 - Any directory works. Images, logs and build state go next to it, to `~/diamaneos-build` here. `--workspace DIR` puts them somewhere else.
 - Run the commands below from the source directory.
