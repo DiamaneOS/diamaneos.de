@@ -21,7 +21,7 @@ Authoritative DNS is provided by INWX. DiamaneOS does not operate its own author
 
 ## Host and service isolation
 
-Hosts use Debian with separate service accounts. Public ingress and forwarding are denied unless explicitly allowed. Administration uses an authenticated WireGuard management tunnel. Direct public SSH and password SSH are disabled.
+Hosts use Debian with separate service accounts. Public ingress and forwarding are denied unless explicitly allowed. Administration uses an authenticated WireGuard management tunnel with a pre-shared key for each pair of peers. SSH inside it uses a post-quantum key exchange (ML-KEM) and hybrid ML-DSA host keys. Direct public SSH and password SSH are disabled.
 
 Systemd constrains service filesystems, capabilities, devices, memory and processes. Serving accounts cannot rewrite their code, configuration or public files. Network egress is restricted by service identity and destination. A failed policy refresh does not grant unrestricted access.
 
@@ -29,7 +29,7 @@ These controls reduce attack surface. A virtual server's firewall cannot prevent
 
 ## Website and relays
 
-The website serves static HTML and CSS with local fonts and images. It runs no analytics or third-party embeds, and only the web installer runs scripts. TLS protects browser connections, and content security policy limits what a page can load or submit.
+The website serves static HTML and CSS with local fonts and images. It runs no analytics or third-party embeds, and only the web installer runs scripts. TLS 1.3 protects browser connections, with a hybrid post-quantum key exchange (ML-KEM with P-384 or X25519) for browsers that support it. Content security policy limits what a page can load or submit.
 
 The contact form has separate ingress and mail workers. Input size, methods and request rates are bounded. The mail worker has a fixed sender, destination and SMTP route. Contact text is not stored as a web-server submission history.
 
@@ -60,7 +60,7 @@ A check fails on:
 - no answer, or not the expected answer
 - any redirect
 - TLS older than 1.3, or a certificate that does not verify
-- a certificate that expires within 14 days
+- a certificate with less than a quarter of its lifetime left, at most 14 days
 - a relay that cannot reach its upstream service
 - a server clock more than 30 seconds off
 
@@ -71,7 +71,7 @@ Alerts go out by mail, with a reminder every day until the problem is fixed and 
 ## Domain and mail security
 
 - **DNSSEC.** The diamaneos.de zone is signed, so resolvers that check can tell a forged answer.
-- **Certificates.** Only Let's Encrypt may issue certificates for these names, only to the account of the server that uses each name, and never wildcard certificates.
+- **Certificates.** Only Let's Encrypt may issue certificates for these names, only to the account of the server that uses each name, and never wildcard certificates. They are short-lived ECDSA P-384 certificates, renewed every few days.
 - **HTTPS only.** The website and the download and attestation services tell browsers to use HTTPS only, for at least a year.
 - **Mail in.** Mail servers must deliver to diamaneos.de over verified TLS (MTA-STS in enforce mode).
 - **Mail out.** Receiving servers are asked to reject mail that pretends to come from diamaneos.de (DMARC). diamane.de sends no mail and says so.
