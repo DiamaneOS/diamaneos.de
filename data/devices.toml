@@ -90,6 +90,9 @@
     title = "No microphone in emergency calls with the Moments switch down."
     text = "With the switch action Camera and microphone off, the kernel keeps the built-in microphones off during an emergency call too. Sliding the switch up turns them back on."
   [[devices.limitations]]
+    title = "Wi-Fi calling needs a restart after a clean install."
+    text = "On the first start, Wi-Fi calling and VoLTE can stay unavailable, because the modem starts without its stored settings after the install. The phone then offers a restart, which brings them up."
+  [[devices.limitations]]
     title = "Fairphone Camera: no front portrait and no low-light video."
     text = "Both show an error, because they would need closed GPU code inside the shared camera service. DiamaneOS keeps it out on purpose: that service handles the camera for every app, so a bug in this code could be reached by any app that uses the camera."
 
