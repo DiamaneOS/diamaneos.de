@@ -154,6 +154,25 @@ main { display: block; padding: 2.5rem 0 3rem; }
 }
 .diagram .diagram-note { margin-top: 0.7rem; }
 .prose .diagram-list .diagram-step + .diagram-step { margin-top: 0.75rem; }
+.diagram-nest { margin-top: 0.9rem; }
+.diagram-layer {
+  padding: 0.65rem 0.8rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+}
+.diagram-layer > .diagram-layer { margin-top: 0.65rem; }
+.diagram-layer > strong, .diagram-layer > span { display: block; }
+.diagram-layer > span { color: var(--muted); font-size: 0.93rem; line-height: 1.45; }
+.diagram-layer.is-lit { border-color: var(--lamp); background: var(--code-bg); }
+.diagram-layer.is-lit > strong::before {
+  content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 0.45rem;
+  border-radius: 50%; background: var(--lamp); vertical-align: 0.1em;
+}
+@media (max-width: 34rem) {
+  .diagram-layer { padding: 0.5rem 0.55rem 0.6rem; border-radius: 8px; }
+  .diagram-layer > .diagram-layer { margin-top: 0.5rem; }
+}
 
 /* Long commands and reference tables stay inside small screens. */
 .prose pre { max-width: 100%; overflow-x: auto; padding: 1rem; background: var(--code-bg); border-radius: 4px; }

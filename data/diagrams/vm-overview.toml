@@ -1,0 +1,24 @@
+caption = "How an untrusted image or drive is parsed"
+kind = "flow"
+note = "Android never parses the image bytes or the drive's filesystem itself. Only the VM does and the hypervisor keeps the VM's memory out of Android's reach."
+
+[[steps]]
+title = "An image or drive arrives"
+text = "An image in an app's notification, an app's icon, or an SD card or USB drive."
+
+[[steps]]
+title = "Android needs its contents"
+text = "SystemUI shows the image, the launcher shows the icon, vold mounts the drive."
+
+[[steps]]
+title = "A broker hands it over"
+text = "The decode service for images, fsvmd for cards and drives. Neither parses the image format or filesystem."
+
+[[steps]]
+title = "A protected VM parses it"
+text = "The decoder VM for images, one filesystem VM per card or drive."
+lit = true
+
+[[steps]]
+title = "Android gets plain results"
+text = "Pixels of a fixed size or plain listing of folders and raw file bytes. If the VM is unavailable, a placeholder is shown or the card or drive stays unopened."

@@ -1,0 +1,20 @@
+caption = "One file inside the decoder VM"
+kind = "flow"
+note = "The worker is the only process that parses the file. An exploit there gets one file and one pipe, and the process ends with the file."
+
+[[steps]]
+title = "Broker"
+text = "Takes one file at a time from the decode service over vsock."
+
+[[steps]]
+title = "Zygote"
+text = "Holds no file bytes. Forks one worker at a time, a fresh one for each file, with exactly two descriptors: the file and the output pipe."
+
+[[steps]]
+title = "Worker"
+text = "Drops to an unprivileged user and enters strict seccomp: read, write, exit and sigreturn only. Decodes row by row from its own zeroed memory."
+lit = true
+
+[[steps]]
+title = "Broker"
+text = "Checks the size, sends the pixels and wipes its buffers."

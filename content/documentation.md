@@ -22,4 +22,6 @@ lede: "How DiamaneOS is built and served."
 
 [Screen lock explained](/documentation/screen-lock/) shows why your screen lock matters and how the generated passphrase works.
 
+[Protected VMs for untrusted files](/documentation/protected-vms/) explains how images and removable storage that other people control are parsed in sealed virtual machines instead of the system itself.
+
 The [known limitations](/limitations/) describe the hardware and firmware boundaries. [Security](/security/) explains how to report a vulnerability privately.

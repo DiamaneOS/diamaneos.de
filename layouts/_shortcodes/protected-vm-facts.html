@@ -1,0 +1,25 @@
+{{- /*
+  Renders each supported device's protected VM facts from data/devices.toml (devices.protected_vms.facts): a table
+  per device with the fact and its value on that device. A device without these facts, or a fact without its label or
+  text, fails the build.
+  Usage: {{< protected-vm-facts >}}
+*/ -}}
+{{- range hugo.Data.devices.devices }}
+{{- $name := .name }}
+{{- with .protected_vms }}
+<h3 id="protected-vms-{{ $name | urlize }}">{{ $name }}</h3>
+<table>
+<thead><tr><th>Fact</th><th>On this device</th></tr></thead>
+<tbody>
+{{- range .facts }}
+{{- if not (and .label .text) }}
+  {{- errorf "protected-vm-facts: %q has a fact without its label or text" $name }}
+{{- end }}
+<tr><td>{{ .label }}</td><td>{{ $.Page.RenderString .text }}</td></tr>
+{{- end }}
+</tbody>
+</table>
+{{- else }}
+{{- errorf "protected-vm-facts: %q has no protected_vms facts in data/devices.toml" $name }}
+{{- end }}
+{{- end }}

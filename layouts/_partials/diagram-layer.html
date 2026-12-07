@@ -1,0 +1,10 @@
+{{- $steps := .steps -}}
+{{- $step := index $steps 0 -}}
+{{- $rest := after 1 $steps -}}
+<div class="diagram-layer{{ if $step.lit }} is-lit{{ end }}">
+  <strong>{{ $step.title }}</strong>
+  {{- with $step.text }}<span>{{ . | markdownify }}</span>{{ end }}
+  {{- if gt (len $rest) 0 }}
+    {{- partial "diagram-layer.html" (dict "steps" $rest) }}
+  {{- end }}
+</div>

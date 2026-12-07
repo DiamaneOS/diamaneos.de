@@ -43,10 +43,6 @@
     text = "DiamaneOS's own eSIM manager downloads eSIMs with a carrier's QR or activation code and turns them on or off, renames or deletes them, so you need no Google app for eSIMs. It is off until you turn on eSIM support and connects only to the eSIM server you confirm. A code can be checked first without using it, so you know it points to a genuine eSIM server this phone accepts. It has no camera access: the camera app reads QR codes."
     status = "tested"
   [[groups.items]]
-    title = "Encrypted microSD storage"
-    text = "GrapheneOS removes the option to format a microSD card as internal storage, as Pixels have no card slot. DiamaneOS brings it back, hardened, so you get more space without a weak point: the card is encrypted, checked before every use, and nothing on it can run. Someone who takes the card cannot read it, and a tampered card cannot run code on the phone. Apps stay on the phone's own storage. See the [FAQ](/faq/#microsd)."
-    status = "tested"
-  [[groups.items]]
     title = "Call volume in 15 steps"
     text = "Call volume has 15 steps, like media volume, instead of 5, so you can set it to a level that suits you."
     status = "tested"
@@ -178,6 +174,14 @@
   [[groups.items]]
     title = "Sandboxed camera service"
     text = "The closed camera code runs in a sandbox: no child processes, only local sockets, no memory that is both writable and executable. A call outside its list stops the service, so a bug in that code is much harder to turn into control of the phone."
+    status = "tested"
+  [[groups.items]]
+    title = "Images decoded in sealed VMs"
+    text = "Pictures that apps, messages and notifications hand to the system, and app icons, are decoded in a sealed virtual machine that the rest of the phone cannot look into, covering JPEG, PNG, WebP, HEIF, AVIF, RAW DNG, GIF, BMP, WBMP and ICO. A booby-trapped image goes off inside that VM, away from your data. See [protected VMs](/documentation/protected-vms/)."
+    status = "tested"
+  [[groups.items]]
+    title = "Cards and USB drives read in sealed VMs"
+    text = "The files on an SD card or USB drive are read inside a sealed virtual machine, one per drive, and the kernel no longer parses their partitions or filesystems. A card inserted while the phone is locked stays unpowered until unlock, and a card swapped during sleep is dropped. Existing encrypted microSD storage keeps working as before. See [protected VMs](/documentation/protected-vms/) and the [FAQ](/faq/#microsd)."
     status = "tested"
   [[groups.items]]
     title = "Hardware video decoding off for ordinary video"

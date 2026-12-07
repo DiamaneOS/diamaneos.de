@@ -1,0 +1,31 @@
+caption = "Layers around the VMs"
+kind = "layers"
+
+[[steps]]
+title = "Android's kernel"
+text = "Does not read partition tables on external drives, blocks adding partitions to them, and keeps new SD cards unpowered while the phone is locked."
+
+[[steps]]
+title = "SELinux"
+text = "Each component runs in its own restricted domain, and only approved VM managers can draw from the memory pool."
+
+[[steps]]
+title = "fsvmd and its launcher"
+text = "Written in Rust, running as a separate user per drive, with its own seccomp filters on the launcher and on every fsvmd thread."
+
+[[steps]]
+title = "crosvm and the VM managers"
+text = "crosvm, virtmgr and early_virtmgr each run under strict seccomp filters that kill the process on any unexpected system call. Upstream Android starts crosvm without a sandbox."
+
+[[steps]]
+title = "Hypervisor"
+text = "Keeps VM memory completely out of Android's reach, backed by a memory pool reserved at boot."
+
+[[steps]]
+title = "Guest kernel"
+text = "Stripped down to only what the VMs need, while keeping all kernel hardening options enabled."
+
+[[steps]]
+title = "Decoder worker"
+text = "Runs inside strict seccomp with just four system calls, one output pipe and a fixed memory arena."
+lit = true

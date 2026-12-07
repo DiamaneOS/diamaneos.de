@@ -21,4 +21,3 @@ text = "The system you are running stays untouched."
 [[steps]]
 title = "First start"
 text = "If the new system fails to start, the phone goes back to the old one by itself."
-lit = true

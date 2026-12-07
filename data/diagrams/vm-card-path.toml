@@ -1,0 +1,33 @@
+caption = "An SD card, from the slot to an app"
+kind = "flow"
+note = "Android's kernel never reads the card's partition table or its filesystem."
+
+[[steps]]
+title = "Card"
+text = "Held unpowered if inserted while locked, dropped if swapped during sleep. Its blocks are never parsed by Android's kernel."
+
+[[steps]]
+title = "Probe VM"
+text = "Reads the disk read-only and reports its partitions."
+lit = true
+
+[[steps]]
+title = "Partition range"
+text = "A device-mapper range of exactly one partition, bound to this card."
+
+[[steps]]
+title = "Drive VM"
+text = "One per card or drive. Mounts FAT or exFAT on each partition and answers simple file requests."
+lit = true
+
+[[steps]]
+title = "fsvmd"
+text = "Serves the files to Android over FUSE. Written in Rust, a user of its own per drive, under seccomp."
+
+[[steps]]
+title = "MediaProvider"
+text = "Applies Android's per-app rules, as before."
+
+[[steps]]
+title = "Apps"
+text = "See the card's files as usual."

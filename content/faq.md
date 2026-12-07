@@ -66,15 +66,11 @@ These files do not block ads in your browser. GrapheneOS's [sitewide advertising
 
 ## Is a microSD card encrypted? {#microsd}
 
-A card that a computer or camera already formatted (FAT32 or exFAT) works straight away as portable storage. Use it as it is and skip the setup the phone offers.
+No. A microSD card formatted as portable storage (FAT32 or exFAT) works like a USB drive: a computer, a camera or another phone can read it, so anyone who has the card can read its files. This is the same on every Android phone, and USB drives always work this way.
 
-The setup asks how to use the card. Both of its choices erase the card.
+A card that a computer or camera already formatted works straight away as portable storage. DiamaneOS reads its partitions and filesystems inside a sealed virtual machine, and a card inserted while the phone is locked stays unpowered until unlock ([protected VMs](/documentation/protected-vms/#sd-cards-and-usb-drives)).
 
-**Format SD card for portable storage.** The card works like a USB drive. A computer, a camera or another phone can read it. It is not encrypted, so anyone who has the card can read it. This is the same on every Android phone, and USB drives always work this way.
-
-**Format SD card for internal storage.** The card is encrypted and works only in this phone. Apps and their data stay on the phone's own storage. After formatting, the phone offers to move photos, downloads and other files to the card.
-
-The card's key exists only on this phone. Choosing **Forget** for the card, or losing the phone, makes the card unreadable for good. Keep a copy of important files elsewhere.
+DiamaneOS no longer sets up new encrypted internal (adoptable) microSD storage, so a newly formatted card is always portable storage. A card that was already formatted as encrypted internal storage keeps working with its key stored on the phone and is never offered for formatting on scan. Choosing **Forget** for such a card, or losing the phone, makes its files unreadable for good. Keep a copy of important files elsewhere.
 
 ## Does a factory reset erase eSIMs? {#esim-reset}
 
