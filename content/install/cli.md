@@ -183,7 +183,7 @@ Then lock the critical partitions:
 fastboot flashing lock_critical
 ```
 
-Confirm on the phone with the volume and power buttons. The phone erases all data and restarts. Hold its bootloader keys while it restarts, so it comes back to the bootloader. Android must not start between the two locks.
+Confirm on the phone with the volume and power buttons. The phone erases all data and comes back to the bootloader by itself. Android must not start between the two locks.
 
 If Android starts, do not lock the bootloader. It stays unlocked. To lock, start the phone in the bootloader and run `flash-all.sh` again, which first asks to unlock the critical partitions. Then lock straight after.
 
