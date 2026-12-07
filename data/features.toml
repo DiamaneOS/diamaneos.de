@@ -181,7 +181,7 @@
     status = "tested"
   [[groups.items]]
     title = "Cards and USB drives read in sealed VMs"
-    text = "The files on an SD card or USB drive are read inside a sealed virtual machine, one per drive, and the kernel no longer parses their partitions or filesystems. A card inserted while the phone is locked stays unpowered until unlock, and a card swapped during sleep is dropped. Disk checks, repairs and formatting run in VMs too, and Android offers to format a drive only when two separate checks find no readable filesystem. Existing encrypted microSD storage keeps working as before. See [protected VMs](/documentation/protected-vms/) and the [FAQ](/faq/#microsd)."
+    text = "The files on an SD card or USB drive are read inside a sealed virtual machine, one per drive, and the kernel no longer parses their partitions or filesystems. A card inserted while the phone is locked stays unpowered until unlock, and a card swapped during sleep is dropped. Disk checks, repairs and formatting run in VMs too, and Android offers to format a drive only when two separate checks find no readable filesystem. Encrypted microSD storage set up on the phone with an earlier DiamaneOS release keeps working. See [protected VMs](/documentation/protected-vms/) and the [FAQ](/faq/#microsd)."
     status = "tested"
   [[groups.items]]
     title = "Sandboxed VM manager"

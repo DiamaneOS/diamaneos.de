@@ -51,7 +51,7 @@ Following kernel and guest changes are made to make these VMs reliable:
 - **No kernel partition scanning:** Android's kernel does not scan partition tables on external disks (`CONFIG_BLK_NO_EXTERNAL_PART_SCAN`) and refuses `BLKPG` partition ioctls.
 - **Locked-phone card hold:** While the phone is locked, any newly inserted SD card remains unpowered with zero MMC commands sent until unlock (an already mounted card keeps working).
 - **Probe VM, per-drive VMs and `fsvmd`:** A read-only probe VM inspects the partition table and `vold` binds each public partition via device-mapper to that disk's sequence number (`diskseq`) so a swapped card fails old I/O right away. Each drive is assigned its own VM which serves FAT or exFAT files through `fsvmd`, a Rust FUSE server running as a dedicated user per drive. If VM memory runs short, drives reclaim OBB VMs first or wait with a notice but do not fall back to Android's kernel.
-- **Repairs and formatting:** Disk checks, repairs and formatting run inside VMs. Android offers to format a drive only after two separate probe VMs agree that it has no readable filesystem. New SD cards can only work as portable storage. Cards adopted on DiamaneOS before the VM changes keep working with their keys on the phone.
+- **Repairs and formatting:** Disk checks, repairs and formatting run inside VMs. Android offers to format a drive only after two separate probe VMs agree that it has no readable filesystem. New SD cards can only work as portable storage. Cards adopted on the same phone with an earlier DiamaneOS release keep working with their keys on the phone, until a factory reset.
 
 {{< diagram "vm-card-path" >}}
 

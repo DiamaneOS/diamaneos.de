@@ -70,7 +70,7 @@ No. A microSD card formatted as portable storage (FAT32 or exFAT) works like a U
 
 A card that a computer or camera already formatted works straight away as portable storage. DiamaneOS reads its partitions and filesystems inside a sealed virtual machine, and a card inserted while the phone is locked stays unpowered until unlock ([protected VMs](/documentation/protected-vms/#sd-cards-and-usb-drives)).
 
-DiamaneOS no longer sets up new encrypted internal (adoptable) microSD storage, so a newly formatted card is always portable storage. A card that was already formatted as encrypted internal storage keeps working with its key stored on the phone and is never offered for formatting on scan. Choosing **Forget** for such a card, or losing the phone, makes its files unreadable for good. Keep a copy of important files elsewhere.
+DiamaneOS no longer sets up new encrypted internal (adoptable) microSD storage, so a newly formatted card is always portable storage. A card that this phone formatted as encrypted internal storage with an earlier DiamaneOS release keeps working with its key stored on the phone and is never offered for formatting on scan. A card adopted on another phone, on the stock OS or before a factory reset cannot be read, because its key is gone. Choosing **Forget** for such a card, or losing the phone, makes its files unreadable for good. Keep a copy of important files elsewhere.
 
 ## Does a factory reset erase eSIMs? {#esim-reset}
 
