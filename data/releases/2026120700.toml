@@ -1,0 +1,80 @@
+version = "2026120700"
+date = 2026-12-07
+channels = ["stable", "beta", "alpha"]
+notes = '''
+Changes since the 2026111400 release:
+
+- Based on Android 17 QPR2 and GrapheneOS 2026120600, with the 2026-12-05 Android security patch level.
+- The system's TLS, which apps and private DNS use, offers a hybrid post-quantum key exchange (X25519MLKEM768). With servers that support it, traffic recorded today stays protected against future quantum computers.
+- Factory images are signed with a new ECDSA P-521 key. The previous Ed25519 key signed the new key list, so downloads of earlier releases still verify. [Public keys](/documentation/keys/#factory-images) shows both keys and how to check the change.
+- Fairphone 6: firmware and vendor files from Fairphone's 17.43.0 release, with the 2026-11-05 security patch level. The display code moves to the matching Qualcomm release.
+- Fairphone 6: the kernel moves to Linux 6.18.66, which brings the fixes of every Linux release since 6.18.39.
+- Fairphone 6: the kernel takes a TCP fix that Android's common kernel leaves out, for CVE-2026-143240.
+- Fairphone 6: the kernel no longer loads mac80211, a Wi-Fi module the phone's Wi-Fi does not use, so its bugs cannot be reached.
+- Fairphone 6: the kernel lays out its internal structures in a random order for each build. Memory bugs become harder to exploit, because an attacker no longer knows where a field sits.
+- Fairphone 6: protected virtual machines are on. The phone sets memory aside for them at start, and the hypervisor keeps that memory out of reach of Android and the kernel.
+  - Images that apps hand to the system are decoded in a protected virtual machine. That covers notification and shortcut icons, widgets, the share sheet, thumbnails, the photo picker and the media scanner. A malicious image can no longer reach the system or the media provider.
+  - Portable SD cards and USB drives are read, checked, repaired and formatted in a protected virtual machine. A damaged or malicious card can no longer reach the kernel or the storage service.
+  - A new SD card put in while the phone is locked waits until you unlock the phone, whatever the USB-C port setting. USB drives follow the USB-C port setting, which by default allows only charging while the phone is locked.
+  - SD cards can no longer be set up as internal storage. A card already set up that way keeps working with all its data. Android's kernel still opens it, encrypted with the key kept on the phone. Move its data to the phone and format it as portable to use the virtual machine.
+  - Formatting and erasing a card ask for your consent and work only on the card you confirmed.
+- 55 more fixes and backports, 105 in all. Android 17 QPR2 and GrapheneOS now include 28 of the earlier ones themselves. The [patch repository](https://github.com/DiamaneOS/platform_patches) lists the rest:
+  - In the Android framework, for example in screen capture consent, accessibility events, audio routing and companion device dialogs. They tighten what one app can do to another app or to the system.
+  - Bluetooth: an app's media service no longer receives Bluetooth's own rights, and a closed hands-free link cancels its service search. A device's services stay closed until they are read, and a scan result cannot start an app from the background. Data on a channel that does not belong to the kind of link is dropped.
+  - AAC audio decoding handles malformed streams safely.
+  - Media codecs, playback, text shaping (HarfBuzz) and Brotli decompression take fixes for malformed input.
+  - Downloads, MMS and the share sheet check which files the asking app may open.
+  - Results of SMS, MMS and eSIM requests and of photo delete and trash requests can no longer start an app from the background.
+  - Certificates: the misissued Google certificates for Uganda and the compromised eMudhra intermediates are blocked. Certificate installs match the use you picked.
+  - Voicemail storage, screen blur and the PDF viewer.
+  - An incoming call on the SIM of a recent emergency call always rings, even when call screening would filter it, so emergency services can call back.
+- Hardware video decoding can be allowed for only the apps you select, under Security & privacy > Exploit protection or in each app's App info. Those apps save battery and play high-resolution video more smoothly, while every other app keeps the sandboxed software decoders.
+- Double tap on the lock screen turns the screen off. A switch in the lock screen settings turns this off.
+- System updates: Check for updates and Install from storage are greyed out while an update runs, with the reason. The screen shows each step with its progress, and the release notes of the update and of the installed version open from it.
+- Fairphone 6: an update checks the switch to the new system before it relies on it, so a failed switch is caught and undone exactly.
+- Photo and video metadata is read within fixed limits, so a malformed file cannot stall the media scanner.
+- An app can no longer restart the system with a bad ultra-wideband ranging call.
+- Fairphone 6: the service that hands files to the modem rejects malformed requests safely.
+- The lock screen notifications page keeps sensitive content hidden. Opening it switched sensitive content on before.
+- Developer options: OEM unlocking can be turned on again while the bootloader is unlocked. It still cannot be turned off there.
+- After an install, the wipe of the first lock step ends in the bootloader by itself, ready for the second step. Holding Volume down during the restart is no longer needed. Every other wipe starts Android as before.
+- Fairphone 6: Fairphone Camera can take 50 MP photos with the main camera.
+- Fairphone 6: Fairphone Camera shows its own name on the home screen. It showed "Camera" before.
+- About phone names the firmware's maker and shows its version in Fairphone's format.
+- Fixes:
+  - Fairphone 6: Bluetooth turns on again after the phone slept with it on. It could fail until a restart before, and the phone could stop going to sleep.
+  - On the lock screen, the battery lines up with the unlocked status bar. A gap was left where the user picture was hidden.
+  - The notification icons at the bottom of the lock screen take the lock screen's colour, also after a relock, and no lone overflow dot shows.
+  - An undecodable image in the share sheet shows no icon instead of crashing it.
+- Clock and Calculator: newer translations from LineageOS.
+- Image editor: a browsable history, mirroring, saturation, warmth and tint, and more filter presets, from LineageOS. Very large photos, such as 50 MP shots, open for editing. Opening a photo of more than about 26 MP crashed it before.
+- Gallery: sharing goes through the share sheet with a preview, and Edit shows only when an app can edit the file.
+- Turn off NFC automatically now comes from the GrapheneOS base. Its timer pauses while NFC is in use and starts again afterwards. A time you chose before stays set.
+- From the GrapheneOS base:
+  - App shortcuts from Chromium-based browsers, such as Vanadium, survive a restart even with large icons.
+  - SMS codes reach sandboxed Google Play in secondary users.
+  - App updates are no longer held back by an Android install constraints feature that could delay them indefinitely.
+  - SystemUI no longer has internet access, which closes a way for apps to reach the internet through notification sounds.
+  - The mobile data tile in Quick Settings is no longer removed at start.
+  - The system no longer slows down and restarts when many app usage events are removed.
+  - Kernel: fixes in the Rust binder for failed and delayed calls between apps, memory cleared at start in more places, and a fix for kernel pointers shown to apps.
+  - Vanadium is updated to 158.0.8127.107.0.
+- App Store 37.6 (3706):
+  - Search has a filter for every source this phone is offered apps from, so you can list only the DiamaneOS apps or only your phone maker's apps.
+  - A filter shows only when its source has apps for this phone, so no filter leads to an empty list.
+  - Apps that the DiamaneOS servers pass on unchanged from another catalog say "(mirror)" in their source line, so you can see where each app comes from.
+- Camera 94.1 (9401), also available in the App Store. Based on GrapheneOS Camera 94:
+  - Buttons and options that are on light up in the system's accent colour, so the camera matches the rest of DiamaneOS.
+  - The drop-down menus in the settings are new: larger entries that are easier to tap, and a dot marks the current choice.
+  - The gallery button opens your newest photo or video in the system gallery, where you can browse and edit all your photos. While the phone is locked, the camera's own viewer opens as before.
+  - The gallery button shows a clear picture icon when there is no photo yet.
+  - When scanning codes, the chosen code formats are lit and the others stay easy to read.
+  - Fairphone 6: Photo resolution in More settings offers 50 MP from the main camera, for more detail in good light.
+  - The camera stays responsive when the phone's media services are slow: its sounds and starting or saving a video no longer freeze it.
+  - A video stops by itself before the storage is full, and what was recorded is kept.
+  - The preview comes back by itself after the phone's camera service restarts.
+  - A photo whose image data ends early is saved instead of stopping the camera, and photos in the extension modes no longer carry megabytes of empty data.
+  - Another app that asks the camera for a photo or video can no longer have it written over the camera's own files.
+  - The binary view of a scanned code shows its raw bytes.
+  - Deleting the last photo in the gallery while touching it no longer closes the gallery.
+'''
