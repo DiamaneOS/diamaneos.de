@@ -313,13 +313,14 @@ for role in releasekey platform shared media networkstack bluetooth sdk_sandbox 
 done
 openssl genrsa 4096 | openssl pkcs8 -topk8 -scrypt -out avb.pem
 ../../external/avb/avbtool.py extract_public_key --key avb.pem --output avb_pkmd.bin
-ssh-keygen -t ed25519 -f id_ed25519
+ssh-keygen -t ecdsa -b 521 -f id_ecdsa
 cd ../..
 ```
 
 - Give every key the same passphrase. `script/decrypt-keys` expects that.
 - `avb_pkmd.bin` is your verified boot key. Its ID is its SHA-256, from `sha256sum keys/$DEVICE/avb_pkmd.bin`.
-- `id_ed25519` signs the build's check report and the factory images.
+- `id_ecdsa`, an ECDSA P-521 key, signs the build's check report and the factory images.
+- A key directory made with an Ed25519 key needs `id_ecdsa` beside it, from `ssh-keygen -t ecdsa -b 521 -f keys/$DEVICE/id_ecdsa`. Keep `id_ed25519`: the signing tools list it as the key of earlier builds.
 - `make_key` exits with status 1 even when it made the key. Check that each role has its `.pk8` and `.x509.pem` file.
 
 ### Signing a build
@@ -338,7 +339,7 @@ Write the inventory of your public keys and sign the check report:
 ```sh
 tools/diamaneos/bin/diamaneos signing inventory --key-dir keys/$DEVICE --identity "$CN" \
   --target-files "$IMAGES/target-files.zip" --output "$SIGN/trust"
-ssh-keygen -Y sign -n diamaneos-build-verification -f keys/$DEVICE/id_ed25519 "$REPORT"
+ssh-keygen -Y sign -n diamaneos-build-verification -f keys/$DEVICE/id_ecdsa "$REPORT"
 ```
 
 Prepare the signing plan:
@@ -381,7 +382,7 @@ tools/diamaneos/bin/diamaneos signing factory --plan "$SIGN/plan.json" \
   --otatools "$IMAGES/otatools.zip" --source-root "$PWD" --keys "$SIGN/trust/inventory.json" \
   --scratch "$SIGN/scratch" --images-archive "$SIGN/images/images.zip" \
   --output "$SIGN/images/$DEVICE-factory.zip"
-ssh-keygen -Y sign -n "factory images" -f keys/$DEVICE/id_ed25519 "$SIGN/images/$DEVICE-factory.zip"
+ssh-keygen -Y sign -n "factory images" -f keys/$DEVICE/id_ecdsa "$SIGN/images/$DEVICE-factory.zip"
 ```
 
 - `signing factory` refuses an output directory with the public keys inside it.

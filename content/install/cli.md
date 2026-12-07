@@ -114,7 +114,7 @@ Then check the signature. Replace `FILE.zip` with the name of the factory images
 ssh-keygen -Y verify -f factory.allowed_signers -I diamaneos -n "factory images" -s FILE.zip.sig < FILE.zip
 ```
 
-- It must print `Good "factory images" signature for diamaneos with ED25519 key SHA256:efhtysP+8Tz5vKgjZT6MEfiK3h3bH2/cjW3w3cg6How`. Stop if it prints anything else.
+- It must print `Good "factory images" signature for diamaneos with ECDSA key SHA256:qlVJTyg91RNoWgol1XkF1rVCT9kbcZvxEa+TPYzlvFI`. Stop if it prints anything else.
 - `ssh-keygen` is part of OpenSSH, which macOS and Windows include. On Linux it comes with the OpenSSH client package.
 
 Then unpack the images and, in the same terminal, change to the directory that holds `flash-all.sh`. The install scripts, `flash-all.sh` and `flash-all.bat`, check every file against the `SHA256SUMS` file before they write anything.

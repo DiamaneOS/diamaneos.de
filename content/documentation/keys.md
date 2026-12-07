@@ -21,15 +21,32 @@ The phone checks every OS image against this key. The install writes it to the p
 
 ## Factory images {#factory-images}
 
-The factory images of each release are signed with an Ed25519 SSH key. The [allowed signers file](/keys/factory.allowed_signers) holds it:
+The factory images are signed with an ECDSA P-521 SSH key. The [allowed signers file](/keys/factory.allowed_signers) holds it first:
+
+```text
+diamaneos ecdsa-sha2-nistp521 AAAAE2VjZHNhLXNoYTItbmlzdHA1MjEAAAAIbmlzdHA1MjEAAACFBACmJiiZP4pfW69if2vZD+cF+mjSCsiL0o7WS97l6zzdqCr7WbyJxOIZq26UF1Fuhg2ZhkoelFwuTjMu7bDDk82l3QGz5MzhsivtpLaFALYYMV9V1r6pdsXziJCv8gAIb7oKoKEAqysvvEHnkyPGeTG3pR1W5CXDPvi2/W2drUQbzb9WLw==
+```
+
+- Its fingerprint is `SHA256:qlVJTyg91RNoWgol1XkF1rVCT9kbcZvxEa+TPYzlvFI`.
+- The install guide shows [how to check the factory images](/install/cli/#verifying-the-factory-images) with it.
+- Source commits and tags have their own key, in the [build guide](/build/#verifying-the-source).
+
+### Earlier factory key {#earlier-factory-key}
+
+Earlier releases were signed with an Ed25519 key, fingerprint `SHA256:efhtysP+8Tz5vKgjZT6MEfiK3h3bH2/cjW3w3cg6How`. The allowed signers file lists it second, so their signatures still verify:
 
 ```text
 diamaneos ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIB+N9xKoysBkgXsI9di16Bamn6d2wIULS5SfJazATsZ0
 ```
 
-- Its fingerprint is `SHA256:efhtysP+8Tz5vKgjZT6MEfiK3h3bH2/cjW3w3cg6How`.
-- The install guide shows [how to check the factory images](/install/cli/#verifying-the-factory-images) with it.
-- Source commits and tags have their own key, in the [build guide](/build/#verifying-the-source).
+The Ed25519 key signed the allowed signers file, so anyone who trusted it can check the new key. Get [the signature](/keys/factory.allowed_signers.ed25519.sig) beside the file and check it against the Ed25519 key alone:
+
+```sh
+echo 'diamaneos ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIB+N9xKoysBkgXsI9di16Bamn6d2wIULS5SfJazATsZ0' > factory.ed25519
+ssh-keygen -Y verify -f factory.ed25519 -I diamaneos -n "factory images" -s factory.allowed_signers.ed25519.sig < factory.allowed_signers
+```
+
+It must print `Good "factory images" signature for diamaneos with ED25519 key SHA256:efhtysP+8Tz5vKgjZT6MEfiK3h3bH2/cjW3w3cg6How`.
 
 ## Apps {#apps}
 

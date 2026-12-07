@@ -15,7 +15,7 @@ In short:
 ## Where the keys live
 
 - **Made offline.** The release keys were created on a computer with no network and no wireless radios. They have never been on a networked computer.
-- **Locked in a backup.** They are kept in one encrypted backup. Opening it takes a hardware security key, its PIN and a touch. The backup files on their own are useless.
+- **Locked in backups.** They are kept in encrypted backups. Opening one takes a hardware security key, its PIN and a touch. The backup files on their own are useless.
 - **Out only for signing.** For a signing session the keys are unlocked into memory on the offline computer. Nothing private reaches its disk unencrypted, and switching it off clears the keys.
 - **No network, ever.** The signing tools refuse to start if the computer has any network connection or swap, and check again before each step that uses a key.
 - **Nothing plugged in.** The files to sign come out of the computer before the keys are unlocked. The signed files go out only after the keys are wiped from memory.

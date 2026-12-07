@@ -8,9 +8,11 @@ import re
 import struct
 import subprocess
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = {"avb_pkmd.bin", "avb.pub.pem", "factory.allowed_signers", "apps.0.pub", "release-list.pub.pem"}
+FILES = {"avb_pkmd.bin", "avb.pub.pem", "factory.allowed_signers", "factory.allowed_signers.ed25519.sig", "apps.0.pub",
+         "release-list.pub.pem"}
 
 
 def require(condition, message):
@@ -53,11 +55,22 @@ def check(output):
     avb_id = hashlib.sha256(avb).hexdigest()
     require(all(avb_id in text for text in (page, install, chooser)), "A page lacks the verified boot key ID")
 
+    # The P-521 key first, then the Ed25519 key before it, which signed the file as the proof of the change.
     signers = (keys / "factory.allowed_signers").read_text()
-    require(re.fullmatch(r"diamaneos ssh-ed25519 [A-Za-z0-9+/=]+\n", signers), "factory.allowed_signers is not one Ed25519 line")
-    require(signers.strip() in page, "The page lacks the factory key line")
-    fingerprint = run(["ssh-keygen", "-lf", str(keys / "factory.allowed_signers")]).split()[1]
-    require(fingerprint in page and fingerprint in install, "A page lacks the factory key fingerprint")
+    require(re.fullmatch(r"diamaneos ecdsa-sha2-nistp521 [A-Za-z0-9+/=]+\ndiamaneos ssh-ed25519 [A-Za-z0-9+/=]+\n", signers),
+            "factory.allowed_signers is not the P-521 line, then the Ed25519 line")
+    current, earlier = signers.splitlines()
+    require(current in page and earlier in page, "The page lacks a factory key line")
+    prints = [line.split()[1] for line in run(["ssh-keygen", "-lf", str(keys / "factory.allowed_signers")]).splitlines()]
+    require(len(prints) == 2 and all(p in page for p in prints) and prints[0] in install and prints[1] not in install,
+            "The pages lack a factory key fingerprint, or the install guide names the earlier one")
+    with tempfile.TemporaryDirectory() as temp:
+        for trusted, data, ok in ((earlier, signers, True), (current, signers, False), (earlier, signers + "x", False)):
+            (Path(temp) / "trusted").write_text(trusted + "\n")
+            result = subprocess.run(["ssh-keygen", "-Y", "verify", "-f", str(Path(temp) / "trusted"), "-I", "diamaneos",
+                                     "-n", "factory images", "-s", str(keys / "factory.allowed_signers.ed25519.sig")],
+                                    input=data.encode(), capture_output=True)
+            require((result.returncode == 0) == ok, "The rotation proof does not verify with the Ed25519 key alone")
 
     catalog = (keys / "apps.0.pub").read_text().splitlines()
     require(len(catalog) == 2 and catalog[0] == "untrusted comment: signify public key", "apps.0.pub is not a signify key")
@@ -69,7 +82,7 @@ def check(output):
     conf = (ROOT / "server/nginx/website.conf").read_text()
     allowed = re.search(r"\^/keys/\(\?:([^)]*)\)\$", conf)
     require(allowed and set(allowed.group(1).replace("\\.", ".").split("|")) == FILES, "nginx /keys/ list differs from static/keys/")
-    print(f"ok    {len(FILES)} public keys: exact output copies, AVB forms agree, the pages print their IDs, nginx lists them")
+    print(f"ok    {len(FILES)} public key files: exact output copies, AVB forms agree, the rotation proof verifies, the pages print their IDs, nginx lists them")
 
 
 if __name__ == "__main__":
