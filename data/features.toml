@@ -177,11 +177,15 @@
     status = "tested"
   [[groups.items]]
     title = "Images decoded in sealed VMs"
-    text = "Pictures that apps, messages and notifications hand to the system, and app icons, are decoded in a sealed virtual machine that the rest of the phone cannot look into, covering JPEG, PNG, WebP, HEIF, AVIF, RAW DNG, GIF, BMP, WBMP and ICO. A booby-trapped image goes off inside that VM, away from your data. See [protected VMs](/documentation/protected-vms/)."
+    text = "Pictures that apps, messages and notifications hand to the system, and app icons, are decoded in a sealed virtual machine that the rest of the phone cannot look into, covering JPEG, PNG, WebP, HEIF, AVIF, RAW DNG, GIF, BMP, WBMP and ICO. A booby-trapped image goes off inside that VM, away from your data, and wallpapers are stored as fresh copies of its output. See [protected VMs](/documentation/protected-vms/)."
     status = "tested"
   [[groups.items]]
     title = "Cards and USB drives read in sealed VMs"
-    text = "The files on an SD card or USB drive are read inside a sealed virtual machine, one per drive, and the kernel no longer parses their partitions or filesystems. A card inserted while the phone is locked stays unpowered until unlock, and a card swapped during sleep is dropped. Existing encrypted microSD storage keeps working as before. See [protected VMs](/documentation/protected-vms/) and the [FAQ](/faq/#microsd)."
+    text = "The files on an SD card or USB drive are read inside a sealed virtual machine, one per drive, and the kernel no longer parses their partitions or filesystems. A card inserted while the phone is locked stays unpowered until unlock, and a card swapped during sleep is dropped. Disk checks, repairs and formatting run in VMs too, and Android offers to format a drive only when two separate checks find no readable filesystem. Existing encrypted microSD storage keeps working as before. See [protected VMs](/documentation/protected-vms/) and the [FAQ](/faq/#microsd)."
+    status = "tested"
+  [[groups.items]]
+    title = "Sandboxed VM manager"
+    text = "Stock Android starts its VM process without a sandbox. DiamaneOS confines it, the VM managers and the storage server for cards and drives, each in its own SELinux domain with a filter that stops it on any system call outside its list. A bug that escapes a VM lands in a confined process. See [protected VMs](/documentation/protected-vms/#isolation-and-hardening)."
     status = "tested"
   [[groups.items]]
     title = "Hardware video decoding off for ordinary video"

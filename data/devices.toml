@@ -10,6 +10,10 @@
 #           Around 45 words each, no semicolons.
 #           A fact may carry lists, shown as a nested list under it. Each list
 #           has a title and either a one-line text or short points.
+# limitations  what is missing or weaker on this device, listed on the
+#           limitations page through "device-limitations": each has a short
+#           title and its text, around 45 words, no semicolons. The devices
+#           page links to them. A device without them fails the site build.
 # protected_vms  the protected VM facts the documentation page renders through
 #           "protected-vm-facts": each fact has a label and its value on this
 #           device (text). A device without them fails the site build.
@@ -26,9 +30,6 @@
   [[devices.facts]]
     label = "Bootloader keys"
     text = "hold the volume down and power buttons together until the bootloader screen (Fastboot Mode) appears. This works with the phone off and restarts a running or stuck phone into it. While the phone restarts on its own, holding volume down is enough."
-  [[devices.facts]]
-    label = "Hardware security"
-    text = "it has no separate security chip (secure element) exposed to Android and no memory tagging. Protected video uses Widevine L3, the software level. See the [known limitations](/limitations/)."
   [[devices.facts]]
     label = "Memory in Fastboot Mode"
     text = "the bootloader does not clear memory when it starts Fastboot Mode. Every restart is a full power reset, also one forced with the bootloader keys, and in tests nothing that was in memory survived one."
@@ -48,17 +49,49 @@
         "The closed GPU code it needs runs only in that service, so the camera service every app uses stays without it.",
         "The App Store accepts only the app's original signature, so a tampered copy is refused.",
       ]
-    [[devices.facts.lists]]
-      title = "Limits"
-      points = [
-        "Front portrait and low-light video show an error, because they would need closed GPU code inside the shared camera service. DiamaneOS keeps it out on purpose: that service handles the camera for every app, so a bug in this code could be reached by any app that uses the camera.",
-      ]
   [[devices.facts]]
     label = "Stock OS"
     text = '''Fairphone's [manual install guide](https://support.fairphone.com/hc/en-us/articles/18896094650513-How-to-manually-install-Android-on-your-Fairphone) links the factory images and their checksums. Its flash script restarts the phone when it ends. To [lock on the stock OS](/install/cli/#locking-on-the-stock-os), hold the bootloader keys during that restart, so the phone comes back to the bootloader before Android starts. Leave the script unchanged: its checksum check covers the script too.'''
   [[devices.facts]]
     label = "Stock install"
     text = '''the bootloader can stop while it writes `super.img`, with "Error reading sparse file". Restart the phone into the bootloader. Then switch to fastbootd with `fastboot reboot fastboot` and write the logical partitions from `super.img` one by one.'''
+
+  [[devices.limitations]]
+    title = "No secure element."
+    text = "Limiting unlock guesses and holding keys rely on the phone's secure area (TEE), which is not verified."
+  [[devices.limitations]]
+    title = "A broken secure area leaves only the lock."
+    text = "If the secure area were broken, only the strength of the lock would protect the data. A long random passphrase holds. A PIN you choose does not."
+  [[devices.limitations]]
+    title = "Wipes rely on the secure area."
+    text = "A wipe asks the secure area to destroy the keys. That is no promise against someone who copied the storage first and later breaks the secure area."
+  [[devices.limitations]]
+    title = "No memory tagging."
+    text = "Memory bugs are easier to exploit than on phones that have it."
+  [[devices.limitations]]
+    title = "Protected video at software level only."
+    text = "DiamaneOS uses Widevine L3, the software level, for protected video. Streaming apps can limit its quality, often to standard definition."
+  [[devices.limitations]]
+    title = "Auditor relies on its first pairing."
+    text = "Every check is genuine hardware attestation from the phone's secure area. The device maker cannot vouch for the first pairing, so it is only as trustworthy as the phone was at that moment. After a reset, the phone must be paired again."
+  [[devices.limitations]]
+    title = "Only protected virtual machines."
+    text = "The phone's firmware refuses ordinary virtual machines, such as a Linux terminal. DiamaneOS starts only protected ones, for its own use ([protected VMs](/documentation/protected-vms/))."
+  [[devices.limitations]]
+    title = "Firmware fixes come from the device maker."
+    text = "The bootloader, modem and other firmware are closed and come from the device maker and Qualcomm. DiamaneOS cannot fix them. Fixes arrive with the device maker's releases."
+  [[devices.limitations]]
+    title = "USB-C Off is not a full switch-off."
+    text = "With the USB-C port set to Off, the phone exchanges no data and does not charge. A charger or other USB-C device can still detect the phone, because the charging chip's own firmware keeps that part on. The phone also charges for a few seconds each time it starts."
+  [[devices.limitations]]
+    title = "Flash mode by hardware keys."
+    text = "Someone holding the phone can start Qualcomm's emergency download mode (EDL) with the keys. Using it needs a signed tool."
+  [[devices.limitations]]
+    title = "No microphone in emergency calls with the Moments switch down."
+    text = "With the switch action Camera and microphone off, the kernel keeps the built-in microphones off during an emergency call too. Sliding the switch up turns them back on."
+  [[devices.limitations]]
+    title = "Fairphone Camera: no front portrait and no low-light video."
+    text = "Both show an error, because they would need closed GPU code inside the shared camera service. DiamaneOS keeps it out on purpose: that service handles the camera for every app, so a bug in this code could be reached by any app that uses the camera."
 
   [devices.protected_vms]
     [[devices.protected_vms.facts]]

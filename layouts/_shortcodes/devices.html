@@ -1,5 +1,5 @@
 {{- /*
-  Renders data/devices.toml: a section per device with its codename and facts.
+  Renders data/devices.toml: a section per device with its codename, facts and a link to its limitations.
   A fact may carry lists, shown as a nested list under it: each has a title and
   either a one-line text or short points. Usage: {{< devices >}}
 */ -}}
@@ -30,5 +30,6 @@
 {{ end -}}
 </li>
 {{- end }}
+<li><strong>Limitations:</strong> what is missing or weaker on this device is in the <a href="{{ printf "/limitations/#%s" (.name | urlize) | relURL }}">known limitations</a>.</li>
 </ul>
 {{- end }}

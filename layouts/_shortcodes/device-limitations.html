@@ -1,0 +1,19 @@
+{{- /*
+  Renders each supported device's limitations from data/devices.toml (devices.limitations): a section per device with
+  a bold title and its text per item. A device without limitations, or an item without its title or text, fails the
+  build. The devices page links to these sections. Usage: {{< device-limitations >}}
+*/ -}}
+{{- range hugo.Data.devices.devices }}
+{{- $name := .name }}
+<h2 id="{{ .name | urlize }}">{{ .name }}</h2>
+<ul>
+{{- range .limitations }}
+{{- if not (and .title .text) }}
+  {{- errorf "device-limitations: %q has a limitation without its title or text" $name }}
+{{- end }}
+<li><strong>{{ .title }}</strong> {{ $.Page.RenderString .text }}</li>
+{{- else }}
+{{- errorf "device-limitations: %q has no limitations in data/devices.toml" $name }}
+{{- end }}
+</ul>
+{{- end }}
