@@ -37,11 +37,11 @@ Make a directory for the source, then initialise it from the [manifest repositor
 ```sh
 mkdir -p ~/diamaneos
 cd ~/diamaneos
-repo init -u https://github.com/DiamaneOS/platform_manifest.git -b android17
+repo init -u https://github.com/DiamaneOS/platform_manifest.git -b android17-qpr2
 repo sync -j8
 ```
 
-- The [DiamaneOS manifest](https://github.com/DiamaneOS/platform_manifest/tree/android17) takes GrapheneOS and AOSP projects at the exact commits of the GrapheneOS release it is based on. It adds the device projects and the DiamaneOS forks.
+- The [DiamaneOS manifest](https://github.com/DiamaneOS/platform_manifest/tree/android17-qpr2) takes GrapheneOS and AOSP projects at the exact commits of the GrapheneOS release it is based on. It adds the device projects and the DiamaneOS forks.
 - The build tools come with the source at `tools/diamaneos`. Run them from there, so the tools match the source.
 - Any directory works. Images, logs and build state go next to it, to `~/diamaneos-build` here. `--workspace DIR` puts them somewhere else.
 - Run the commands below from the source directory.
@@ -84,6 +84,54 @@ repo sync -j8
   Then add `--environment ~/diamaneos-RELEASE.json` to the same commands instead of `--release RELEASE`.
 - The kernels come with the source as prebuilts. Their sources carry the release's tag too, in [kernel_qcom-6.18](https://github.com/DiamaneOS/kernel_qcom-6.18) and [kernel_common-6.18](https://github.com/DiamaneOS/kernel_common-6.18). For releases up to 2026102500 they are in [kernel_qcom-6.1](https://github.com/DiamaneOS/kernel_qcom-6.1) and [kernel_common-6.1](https://github.com/DiamaneOS/kernel_common-6.1).
 - Camera, App Store and Auditor also come as signed prebuilts, built from their own repositories. These are tagged with the app's version code. `vendor/diamaneos/apps/<app>/provenance.json` records the version code and source commit of each.
+
+### Building the kernel (optional)
+
+The kernel comes with the source as prebuilts. This section is only for building it from its source instead.
+
+```sh
+tools/diamaneos/bin/diamaneos build kernel
+```
+
+- It fetches the kernel sources and toolchain at the commits the tools pin. It then builds the kernel, its modules and device trees without network access.
+- It works in `~/diamaneos-build/kernel`. There `current` points to the newest build that passed every check.
+
+Name that build and the kernel prebuilts in the source. Replace `<codename>` with your device's [codename](#vendor-files):
+
+```sh
+RUN=$(dirname "$(readlink -f ~/diamaneos-build/kernel/current)")
+KERNEL=$(ls -d device/*/<codename>-kernel)
+```
+
+To check the published prebuilts against your build, compare them first:
+
+```sh
+tools/diamaneos/bin/diamaneos kernel compare --run "$RUN" --reference "$KERNEL" \
+  --dtc ~/diamaneos-build/kernel/toolchain/kernel-build-tools/linux_musl-x86/bin/dtc
+```
+
+- It compares the modules and the metadata that decides how they load, the module lists and their order, and the device trees.
+- Its report ends with `"status": "PASS"` when they match.
+- Your build differs from the prebuilts only in the module signatures and the kernel's certificate. Each kernel build makes a new key to sign its modules.
+
+To use your kernel, copy it into the source and commit it:
+
+```sh
+tools/diamaneos/bin/diamaneos kernel publish --run "$RUN" --to "$KERNEL"
+git -C "$KERNEL" add -A
+git -C "$KERNEL" commit -m "Kernel built from source"
+```
+
+- `kernel publish` checks every file against the build's record and replaces the prebuilts. It does not commit.
+- Then make the [vendor files](#vendor-files) and [build by hand](#building-a-user-build). Do not use `build all`. Its sync puts the published kernel back.
+- The [build reference](https://github.com/DiamaneOS/diamaneos-tools/blob/main/docs/BUILD.md#building-the-kernel) describes the sources, the build, its checks and publishing.
+
+### The protected virtual machines' kernel (optional)
+
+The protected virtual machines that read SD cards and USB drives and decode images run a kernel of their own. It comes with the source as a prebuilt too, at `packages/modules/Virtualization/guest/diamaneos/kernel/arm64/Image`, built from [kernel_common-6.18](https://github.com/DiamaneOS/kernel_common-6.18).
+
+- `build kernel` does not build it. The `README.md` in that folder names the commit and shows how to build it again with its script.
+- The script stops unless your build gives the same bytes as the published `Image`.
 
 ## Verifying the source
 
