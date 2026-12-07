@@ -31,9 +31,6 @@
     label = "Bootloader keys"
     text = "hold the volume down and power buttons together until the bootloader screen (Fastboot Mode) appears. This works with the phone off and restarts a running or stuck phone into it. While the phone restarts on its own, holding volume down is enough."
   [[devices.facts]]
-    label = "Memory in Fastboot Mode"
-    text = "the bootloader does not clear memory when it starts Fastboot Mode. Every restart is a full power reset, also one forced with the bootloader keys, and in tests nothing that was in memory survived one."
-  [[devices.facts]]
     label = "Fairphone Camera"
     text = "Fairphone's own camera app, from the App Store."
     [[devices.facts.lists]]
@@ -77,6 +74,9 @@
   [[devices.limitations]]
     title = "Only protected virtual machines."
     text = "The phone's firmware refuses ordinary virtual machines, such as a Linux terminal. DiamaneOS starts only protected ones, for its own use ([protected VMs](/documentation/protected-vms/))."
+  [[devices.limitations]]
+    title = "Fastboot Mode does not clear memory."
+    text = "The bootloader does not clear memory when it starts Fastboot Mode. Every restart is a full power reset, also one forced with the bootloader keys, and in tests nothing that was in memory survived one."
   [[devices.limitations]]
     title = "Firmware fixes come from the device maker."
     text = "The bootloader, modem and other firmware are closed and come from the device maker and Qualcomm. DiamaneOS cannot fix them. Fixes arrive with the device maker's releases."
