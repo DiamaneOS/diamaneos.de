@@ -65,10 +65,14 @@ def check(output):
     require(len(prints) == 2 and all(p in page for p in prints) and prints[0] in install and prints[1] not in install,
             "The pages lack a factory key fingerprint, or the install guide names the earlier one")
     with tempfile.TemporaryDirectory() as temp:
-        for trusted, data, ok in ((earlier, signers, True), (current, signers, False), (earlier, signers + "x", False)):
+        # The proof is in its own namespace, so it never passes for a factory image signature.
+        for trusted, data, namespace, ok in ((earlier, signers, "allowed signers", True),
+                                             (current, signers, "allowed signers", False),
+                                             (earlier, signers + "x", "allowed signers", False),
+                                             (earlier, signers, "factory images", False)):
             (Path(temp) / "trusted").write_text(trusted + "\n")
             result = subprocess.run(["ssh-keygen", "-Y", "verify", "-f", str(Path(temp) / "trusted"), "-I", "diamaneos",
-                                     "-n", "factory images", "-s", str(keys / "factory.allowed_signers.ed25519.sig")],
+                                     "-n", namespace, "-s", str(keys / "factory.allowed_signers.ed25519.sig")],
                                     input=data.encode(), capture_output=True)
             require((result.returncode == 0) == ok, "The rotation proof does not verify with the Ed25519 key alone")
 

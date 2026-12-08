@@ -43,10 +43,10 @@ The Ed25519 key signed the allowed signers file, so anyone who trusted it can ch
 
 ```sh
 echo 'diamaneos ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIB+N9xKoysBkgXsI9di16Bamn6d2wIULS5SfJazATsZ0' > factory.ed25519
-ssh-keygen -Y verify -f factory.ed25519 -I diamaneos -n "factory images" -s factory.allowed_signers.ed25519.sig < factory.allowed_signers
+ssh-keygen -Y verify -f factory.ed25519 -I diamaneos -n "allowed signers" -s factory.allowed_signers.ed25519.sig < factory.allowed_signers
 ```
 
-It must print `Good "factory images" signature for diamaneos with ED25519 key SHA256:efhtysP+8Tz5vKgjZT6MEfiK3h3bH2/cjW3w3cg6How`.
+It must print `Good "allowed signers" signature for diamaneos with ED25519 key SHA256:efhtysP+8Tz5vKgjZT6MEfiK3h3bH2/cjW3w3cg6How`.
 
 ## Apps {#apps}
 
