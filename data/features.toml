@@ -91,6 +91,10 @@
   id = "privacy"
   title = "Privacy"
   [[groups.items]]
+    title = "App communication scopes"
+    text = "Under an app's App info > Communication scope, you can hide a user-installed app and other user-installed apps in the same profile from seeing or communicating with each other, while allowing chosen peers. System apps stay accessible. This stops installed-app enumeration, including by sandboxed Google Play services, and reduces local IPC, without replacing separate profiles or Private Space and without preventing general device fingerprinting. See the [FAQ](/faq/#app-communication-scopes)."
+    status = "tested"
+  [[groups.items]]
     title = "Private content stays hidden over the lock screen"
     text = "During a call or a ringing alarm on a locked phone, status bar chips and notification icons hide other apps' private content, such as a contact's photo, from anyone who sees the phone."
     status = "tested"

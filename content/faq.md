@@ -125,6 +125,16 @@ With "Allow all", the app can read every photo and video on the phone, and time-
 
 You can switch later: Settings > Apps > Fairphone Camera > Permissions > Photos and videos > Storage Scopes.
 
+## What does Communication scope do, and when should I use a profile instead? {#app-communication-scopes}
+
+Under Settings > Apps > *app* > **Communication scope**, turning on **Restrict communication with other apps** hides that app and other user-installed apps in the same profile from seeing or communicating with each other. It blocks package visibility (including `QUERY_ALL_PACKAGES` and `<queries>`), activity starts, broadcasts, bound services, content providers, account queries, autofill and credential lookups, and package-naming system settings. System apps stay accessible. Turning it on or removing an allowed app closes the app so existing connections are dropped.
+
+You can allow chosen peers in the **Allowed apps** list, including quick suggestions for your current launcher, browser, autofill service and keyboard. The rule is symmetric: if both apps are restricted, each must allow the other. Apps that share a user ID share one scope, and uninstalling a peer removes it from allowlists.
+
+For sandboxed Google Play, restricting Google Play services hides other user-installed apps in the same profile from it unless you allow them. Google Play Store needs Google Play services to sign in and download apps, and Play Store will show **Install** for apps hidden from it. Picks from third-party file or document providers also require allowing that provider.
+
+Communication scope is an extra hardening layer inside a profile, not a replacement for a separate user profile or Private Space. It does not isolate shared storage, network access, loopback sockets, the clipboard or colluding apps that talk through a server. Stopping installed-app enumeration also does not prevent general device fingerprinting, because apps can still use network, screen, locale, timing and other signals. For full isolation between apps, use separate user profiles or Private Space.
+
 ## Where should problems be reported? {#reporting-problems}
 
 Send sensitive security reports to [security@diamaneos.de](mailto:security@diamaneos.de). Use the [issue tracker](https://github.com/DiamaneOS/issue-tracker/issues) for ordinary bugs, and [hello@diamaneos.de](mailto:hello@diamaneos.de) or the [contact form](/about/#contact) for general questions. Keep account tokens, private keys and identifying diagnostic data out of public reports.
