@@ -1,0 +1,26 @@
+version = "2026121000"
+date = 2026-12-11
+channels = ["alpha"]
+notes = '''
+Changes since the 2026120700 release:
+
+- Based on GrapheneOS 2026121000, with the 2026-12-05 Android security patch level.
+- App communication scopes: under an app's App info > Communication scope, you can stop a user-installed app and the other user-installed apps in the same profile from seeing or talking to each other, and allow chosen apps. A restricted app can no longer list the apps you installed, and this works for sandboxed Google Play services too. See the [FAQ](/faq/#app-communication-scopes).
+- Fairphone 6: the kernel moves to Linux 6.18.67, with the fixes of that release. The protected virtual machines run the same kernel.
+- Fairphone 6: the video driver rejects malformed messages from the video firmware, for CVE-2026-80000.
+- H.264 videos played with the software decoder show every frame. An error in one frame could cut later frames short before. The [patch repository](https://github.com/DiamaneOS/platform_patches) lists all 106 fixes and backports.
+- From the GrapheneOS base:
+  - The default voice assistant you picked stays set after a restart.
+  - Scheduled locking of a work profile or Private Space after the screen timeout works reliably.
+  - A locked Private Space stays hidden on the home screen after a theme change.
+  - No fingerprint sound plays when a second factor is still needed.
+  - Duress PIN and password fields and the work profile's credential screen are left out of autofill.
+  - Fixes for two system crashes, the window header icon of work apps, the camera's rotate and crop in profiles, status bar spacing in airplane mode and lock screen carrier text.
+  - Layout fixes in Contacts, the permission screens and Storage manager.
+  - Messaging is updated to version 19.
+- Auditor 93.1 (9301), also available in the App Store. Based on GrapheneOS Auditor 93:
+  - A paired phone must keep the Auditor variant it was paired with, so a switch to another variant is reported.
+  - Later checks of a paired phone keep working when an intermediate certificate in its chain expires, because its key is already pinned.
+  - Scheduled remote verification no longer shows a failure notice when the system stops the job.
+  - Cancelling the QR code scan or denying the camera goes back to the start screen.
+'''
