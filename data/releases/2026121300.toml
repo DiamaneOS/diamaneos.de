@@ -1,5 +1,5 @@
-version = "2026121000"
-date = 2026-12-11
+version = "2026121300"
+date = 2026-12-13
 channels = ["alpha"]
 notes = '''
 Changes since the 2026120700 release:
@@ -8,7 +8,19 @@ Changes since the 2026120700 release:
 - App communication scopes: under an app's App info > Communication scope, you can stop a user-installed app and the other user-installed apps in the same profile from seeing or talking to each other, and allow chosen apps. A restricted app can no longer list the apps you installed, and this works for sandboxed Google Play services too. See the [FAQ](/faq/#app-communication-scopes).
 - Fairphone 6: the kernel moves to Linux 6.18.67, with the fixes of that release. The protected virtual machines run the same kernel.
 - Fairphone 6: the video driver rejects malformed messages from the video firmware, for CVE-2026-80000.
-- H.264 videos played with the software decoder show every frame. An error in one frame could cut later frames short before. The [patch repository](https://github.com/DiamaneOS/platform_patches) lists all 106 fixes and backports.
+- 21 more fixes and backports, 126 in all. The [patch repository](https://github.com/DiamaneOS/platform_patches) lists them:
+  - In the Android framework, for example in activity starts, the share sheet, the media output dialog and device controls on the screen saver. They tighten what one app can do to another app or to the system.
+  - Settings grants slice access only for an app's own slices, and its restriction and accessibility setup screens check who opened them.
+  - The certificate chooser shows app and server names safely.
+  - The Files app keeps restricted storage folders out of recent folders, shares and view grants.
+  - Bug reports can only be retrieved by the system, and only from the bug report folder.
+  - Window shadows and borders can only be set by system windows.
+  - The app runtime checks each part of an app's code against the memory set aside for it before loading it.
+  - Thumbnails left behind in the old DCIM thumbnail folder are deleted during idle maintenance.
+  - After a reset of NFC data, secure NFC is on by default again.
+  - eSIM requests no longer wait without limit for the eSIM service.
+  - H.264 videos played with the software decoder show every frame. An error in one frame could cut later frames short before.
+- Tapping a notification of an app in picture-in-picture opens its next screen inside the pinned window again.
 - From the GrapheneOS base:
   - The default voice assistant you picked stays set after a restart.
   - Scheduled locking of a work profile or Private Space after the screen timeout works reliably.
