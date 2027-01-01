@@ -60,18 +60,15 @@
   [[devices.limitations]]
     title = "No secure element."
     text = "Limiting unlock guesses and holding keys rely on the phone's secure area (TEE), which is not verified."
-  [[devices.limitations]]
-    title = "A broken secure area leaves only the lock."
-    text = "If the secure area were broken, only the strength of the lock would protect the data. A long random passphrase holds. A PIN you choose does not."
-  [[devices.limitations]]
-    title = "Wipes rely on the secure area."
-    text = "A wipe asks the secure area to destroy the keys. That is no promise against someone who copied the storage first and later breaks the secure area."
+    [[devices.limitations.points]]
+      title = "If it were broken, only the lock is left."
+      text = "Then only the strength of the lock would protect the data. A long random passphrase holds. A PIN you choose does not."
+    [[devices.limitations.points]]
+      title = "Wipes rely on it."
+      text = "A wipe asks the secure area to destroy the keys. That is no promise against someone who copied the storage first and later breaks the secure area."
   [[devices.limitations]]
     title = "No memory tagging."
     text = "Memory bugs are easier to exploit than on phones that have it."
-  [[devices.limitations]]
-    title = "Certificates from Google are off by default."
-    text = "Until attestation key provisioning is turned on under Settings > Network & internet, Auditor cannot be paired to check the phone, and Google's Play Integrity check gives no verdict. Turning it on writes to the phone's secure storage once. Losing power at that moment could cost the phone hardware attestation for good, even with Fairphone's own system ([attestation](/documentation/attestation/#google-certificates))."
   [[devices.limitations]]
     title = "Only protected virtual machines."
     text = "The phone's firmware refuses ordinary virtual machines, such as a Linux terminal. DiamaneOS starts only protected ones, for its own use ([protected VMs](/documentation/protected-vms/))."

@@ -53,6 +53,12 @@ It is off by default on purpose: it uses the chip maker's closed video code, and
 
 Netflix keeps the level of its first start. If you used it before turning on Protected video, clear its storage once under Settings > Apps > Netflix > Storage & cache and sign in again. Downloads are lost.
 
+## Why can't Auditor check my phone, or why does an app fail Play Integrity? {#attestation-off}
+
+Both need certificates from Google, which are off by default on some phones. Turn them on under Settings > Network & internet > Attestation key provisioning. Auditor can then check the phone, and apps that ask only for Play Integrity's basic level work with sandboxed Google Play. The device and strong levels are for systems certified by Google, so apps that insist on them still refuse DiamaneOS.
+
+They are off on purpose there: turning them on writes to the phone's secure storage once. If the phone loses power at that moment, it could lose hardware attestation for good, even with the stock OS. Settings explains this before anything is stored. More under [attestation](/documentation/attestation/#google-certificates).
+
 ## Which storage choice should I pick for Fairphone Camera? {#fairphone-camera-storage}
 
 Pick [Storage Scopes](https://grapheneos.org/features#storage-scopes) when the app asks for photo access at its first start. Photos, videos and time-lapse then all work, and the app sees only the files it made itself.

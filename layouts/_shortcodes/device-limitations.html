@@ -1,7 +1,8 @@
 {{- /*
   Renders each supported device's limitations from data/devices.toml (devices.limitations): a section per device with
-  a bold title and its text per item. A device without limitations, or an item without its title or text, fails the
-  build. The devices page links to these sections. Usage: {{< device-limitations >}}
+  a bold title and its text per item, and below it the item's points (devices.limitations.points) in the same form. A
+  device without limitations, or an item or point without its title or text, fails the build. The devices page
+  links to these sections. Usage: {{< device-limitations >}}
 */ -}}
 {{- range hugo.Data.devices.devices }}
 {{- $name := .name }}
@@ -11,7 +12,18 @@
 {{- if not (and .title .text) }}
   {{- errorf "device-limitations: %q has a limitation without its title or text" $name }}
 {{- end }}
+<li><strong>{{ .title }}</strong> {{ $.Page.RenderString .text }}
+{{- with .points }}
+<ul>
+{{- range . }}
+{{- if not (and .title .text) }}
+  {{- errorf "device-limitations: %q has a limitation with a point without its title or text" $name }}
+{{- end }}
 <li><strong>{{ .title }}</strong> {{ $.Page.RenderString .text }}</li>
+{{- end }}
+</ul>
+{{- end }}
+</li>
 {{- else }}
 {{- errorf "device-limitations: %q has no limitations in data/devices.toml" $name }}
 {{- end }}
