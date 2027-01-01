@@ -173,7 +173,7 @@ Replace `<codename>` with your device's codename:
 tools/diamaneos/bin/diamaneos build vendor <codename>
 ```
 
-- It downloads the device maker's factory package from its official host and checks its size and SHA-256.
+- It downloads the stock factory package from its official host and checks its size and SHA-256.
 - It takes the vendor files the source selects out of that package and checks each one against its recipe.
 - `--factory-zip FILE` uses a copy you already have. The copy must have the same size and SHA-256.
 - It installs them in the source and prints the commands to run next.
@@ -267,7 +267,7 @@ bash flash-all.sh
 - To install from another computer, copy the whole image directory there. On Windows, run `flash-all.bat`.
 - `flash-all.sh` checks the phone and every image first. It then erases the phone, installs the image set and starts DiamaneOS.
 - For the system partitions it restarts the phone into fastbootd, then back into the bootloader. It waits for each restart on its own.
-- It writes the device maker's firmware of the release the vendor files come from. Do not run it on a phone that already runs a newer stock release.
+- It writes the firmware of the stock release the vendor files come from. Do not run it on a phone that already runs a newer stock release.
 - Skip the locking steps of the install guide.
   - To lock a build like this for a test anyway, run `bash flash-all.sh lock` (`flash-all.bat lock` on Windows). It warns first and goes on only after you type `yes`. Then it installs the public test key and stops in the bootloader for the locking steps.
   - If the phone ran a locked build before, run `fastboot oem reset-rollback` before the locking steps. Keep OEM unlocking on in the setup.

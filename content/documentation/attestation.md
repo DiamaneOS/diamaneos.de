@@ -22,7 +22,7 @@ The phone being checked needs [certificates from Google](#google-certificates). 
 
 These certificates lead to Google's public root, so Auditor and [other apps](/documentation/app-developers/) can check the phone. A phone without them cannot be checked, but its Auditor can still check other phones. The phone requests them over the network. On some phones they are off by default. There the setup asks whether to turn them on, and a phone that is already set up shows a notification. The setting is under Settings > Network & internet > Attestation key provisioning.
 
-On such a phone, turning them on stores the phone's model name in its secure storage once. If the phone switches off, restarts or crashes at that moment, it could lose hardware attestation for good, even with the device maker's own system. Settings shows this before anything is stored. The name stays there after a factory reset.
+On such a phone, turning them on stores the phone's model name in its secure storage once. If the phone switches off, restarts or crashes at that moment, it could lose hardware attestation for good, even with the stock OS. Settings shows this before anything is stored. The name stays there after a factory reset.
 
 The certificates can take a few minutes to arrive. If a phone cannot be checked yet, Auditor says why: the setting is off, there is no internet connection, the certificates are still on their way, or the system is too old.
 

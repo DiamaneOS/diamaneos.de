@@ -122,7 +122,7 @@ Then unpack the images and, in the same terminal, change to the directory that h
 
 ### Checking the firmware release
 
-The install writes the device maker's firmware of the stock release DiamaneOS is built on. Its first lines name that release:
+The install writes the firmware of the stock release DiamaneOS is built on. Its first lines name that release:
 
 ```sh
 head -n 5 flash-all.sh
@@ -147,7 +147,7 @@ flash-all.bat
 ```
 
 - It checks that the phone is the device the images are for, in the bootloader with both unlocks done.
-- It erases the phone, writes the device maker's firmware and then DiamaneOS.
+- It erases the phone, writes the stock firmware and then DiamaneOS.
 - For the system partitions it restarts the phone into fastbootd, then back into the bootloader. It waits for each restart on its own.
 - It installs the verified boot key of the images, DiamaneOS's or your own, and restarts the phone into the bootloader, ready for the lock. fastboot may warn about a partition size of 0 when it writes the key. That is normal.
 - Do not touch the phone or the cable until the script ends.
@@ -207,7 +207,7 @@ fastboot flashing lock
 
 Confirm on the phone again. The phone erases all data and starts DiamaneOS.
 
-From now on, each start shows a yellow warning screen with the ID of the key the OS is signed with. This is expected: DiamaneOS boots with its own key, not the device maker's. The ID must match DiamaneOS's [verified boot key ID](/documentation/keys/#verified-boot-key):
+From now on, each start shows a yellow warning screen with the ID of the key the OS is signed with. This is expected: DiamaneOS boots with its own key, not the stock OS's. The ID must match DiamaneOS's [verified boot key ID](/documentation/keys/#verified-boot-key):
 
 ```text
 5c4c94ba54e9f4fe81dcfd77e9b919204f0a493593a2677b50498cbcb6cd8f8d
@@ -223,13 +223,13 @@ The last setup screen offers to turn OEM unlocking off, and that choice is selec
 
 ## Returning to the stock OS
 
-This replaces DiamaneOS with the device maker's stock OS and erases all data. The notes for your device under [supported devices](/devices/) link the device maker's factory images and install guide.
+This replaces DiamaneOS with the stock OS and erases all data. The notes for your device under [supported devices](/devices/) link the stock factory images and install guide.
 
 It uses fastboot from the command line, also after an install with the web installer. Set it up as [getting fastboot](#getting-fastboot) describes.
 
 ### Getting the stock factory image
 
-Download the device maker's factory image for your phone, as its install guide describes. Check its SHA-256 against the checksum the device maker publishes:
+Download the stock factory image for your phone, as its install guide describes. Check its SHA-256 against the checksum published for it:
 
 ```sh
 sha256sum FILE.zip
@@ -262,7 +262,7 @@ fastboot oem reset-rollback
 
 It clears the rollback indexes DiamaneOS stored, so the stock OS can boot locked. The bootloader refuses it while locked.
 
-Then install the stock OS with the device maker's own script from the factory image, as its guide describes. If you want to lock the bootloader on the stock OS, the phone must stay in the bootloader after the install. The [notes for your device](/devices/) say how, and what to do if the install stops.
+Then install the stock OS with the script from the factory image, as its guide describes. If you want to lock the bootloader on the stock OS, the phone must stay in the bootloader after the install. The [notes for your device](/devices/) say how, and what to do if the install stops.
 
 ### Locking on the stock OS
 
@@ -274,7 +274,7 @@ Lock only with the stock OS installed, and before Android starts.
    fastboot erase avb_custom_key
    ```
 
-2. Check that `fastboot getvar current-slot` reports the slot that the device maker's script activated. The script names it in its output. `fastboot oem device-info` must show both unlocks and `Verity mode: true`.
+2. Check that `fastboot getvar current-slot` reports the slot that the stock install script activated. The script names it in its output. `fastboot oem device-info` must show both unlocks and `Verity mode: true`.
 3. Check that `fastboot flashing get_unlock_ability` reports 1. If it reports 0, do not lock.
 4. Lock the critical partitions and confirm on the phone. Hold the bootloader keys while it restarts, so it comes back to the bootloader without starting Android:
 
