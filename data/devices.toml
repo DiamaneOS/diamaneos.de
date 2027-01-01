@@ -70,9 +70,6 @@
     title = "No memory tagging."
     text = "Memory bugs are easier to exploit than on phones that have it."
   [[devices.limitations]]
-    title = "Protected video at software level by default."
-    text = "DiamaneOS uses Widevine L3, the software level, until Protected video is turned on under Settings > Security & privacy > Exploit protection > Hardware video decoding. Streaming apps can limit its quality, often to standard definition. With Widevine L1, the phone writes to its secure storage at every start and whenever apps use Widevine, as it does with Fairphone's own system. Losing power during such a write could cost the phone hardware attestation for good."
-  [[devices.limitations]]
     title = "Certificates from Google are off by default."
     text = "Until attestation key provisioning is turned on under Settings > Network & internet, Auditor cannot be paired to check the phone, and Google's Play Integrity check gives no verdict. Turning it on writes to the phone's secure storage once. Losing power at that moment could cost the phone hardware attestation for good, even with Fairphone's own system ([attestation](/documentation/attestation/#google-certificates))."
   [[devices.limitations]]

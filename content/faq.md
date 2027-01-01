@@ -49,6 +49,8 @@ If RCS shows "Connected" but chats still go out as SMS/MMS and RCS messages do n
 
 Many streaming services offer HD only to phones with hardware-protected video (Widevine L1), which is off by default. On phones that support it, turn it on under Settings > Security & privacy > Exploit protection > Hardware video decoding > Protected video. Each service decides on the quality, and some do not offer HD to every phone.
 
+It is off by default on purpose: it uses the chip maker's closed video code, and with it Widevine writes to the phone's secure storage at every start and whenever apps use it, as it also does on the stock OS. If the phone loses power during such a write, losing hardware attestation for good can't be ruled out on either system. Settings explains this before you turn it on.
+
 Netflix keeps the level of its first start. If you used it before turning on Protected video, clear its storage once under Settings > Apps > Netflix > Storage & cache and sign in again. Downloads are lost.
 
 ## Which storage choice should I pick for Fairphone Camera? {#fairphone-camera-storage}
