@@ -25,6 +25,7 @@ Each goes to a DiamaneOS server and can be changed or switched off. Some exist o
 - Internet connectivity checks and Certificate Transparency downloads: Settings > Network & internet.
 - Attestation key provisioning and Widevine provisioning, on devices whose secure hardware uses them: Settings > Network & internet. Where attestation key provisioning is off by default, nothing is sent until you turn it on. Widevine connects when an app plays protected video. With Protected video (Widevine L1) turned on, it also connects after a start until the phone has its certificate.
 - Satellite data (PSDS): Settings > Location.
+- Location assistance (SUPL), passed on to Google through a DiamaneOS relay: Settings > Location.
 - Network time: Settings > System > Date & time > Set time automatically.
 - Network location is off by default: Settings > Location > Location services.
 
