@@ -69,17 +69,6 @@ It must print `Good "attestation keys" signature for diamaneos with ECDSA key SH
 - **Keep the last accepted list** when a download or a check fails, and across restarts. Start a new server with a list that ships with it.
 - **Use it only for `SelfSigned`.** Certified systems are recognised by `Verified`, not by this list.
 
-## When a phone cannot attest {#unavailable}
-
-On some phones the [certificates from Google](/documentation/attestation/#google-certificates) are off by default. Then creating a key with a challenge fails with a `ProviderException`. Its cause is a `KeyStoreException` with the code `ERROR_ATTESTATION_KEYS_UNAVAILABLE`. Keys without a challenge still work.
-
-- **Do not only retry.** `isTransientFailure()` returns `true`, but the error stays until the setting is turned on. With the setting on, the same code means that the certificates have not arrived yet.
-- **Name the setting.** It is under Settings > Network & internet > Attestation key provisioning.
-- **Leave the choice to the user.** On some phones turning it on carries a small risk, which Settings explains first. Offer another way in, for example a second factor.
-- **Make the second factor strong enough alone.** Any phone can claim that it cannot attest, so the claim proves nothing.
-
-The sample [asks for a second factor](https://github.com/DiamaneOS/SampleAttestationApp/commit/103004b12256d9c65795adaea68deef66a78089c) in this case.
-
 ## Together with Play Integrity {#play-integrity}
 
 Both orders work:
@@ -87,7 +76,7 @@ Both orders work:
 - **Play Integrity first.** Accept `MEETS_DEVICE_INTEGRITY` as before. If it is missing, ask for hardware attestation instead of refusing the phone.
 - **Hardware attestation first.** Use Play Integrity only for phones that cannot attest.
 
-`MEETS_BASIC_INTEGRITY` is no replacement for either. Google also gives it to unlocked phones, and only to apps that come from Google Play and [ask for it in the Play Console](https://developer.android.com/google/play/integrity/setup). On DiamaneOS it needs sandboxed Google Play and the certificates from Google.
+`MEETS_BASIC_INTEGRITY` is no replacement for either. Google also gives it to unlocked phones, and only to apps that come from Google Play and [ask for it in the Play Console](https://developer.android.com/google/play/integrity/setup). On DiamaneOS it needs sandboxed Google Play and the [certificates from Google](/documentation/attestation/#google-certificates).
 
 ## Limits {#limits}
 
