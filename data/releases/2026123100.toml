@@ -1,0 +1,61 @@
+version = "2026123100"
+date = 2026-12-31
+channels = ["alpha"]
+notes = '''
+Changes since the 2026121300 release:
+
+- Based on GrapheneOS 2026122600.
+- Fairphone (Gen. 6): firmware and vendor files from Fairphone's 17.48.0 release, with the 2026-12-05 security patch level.
+- Fairphone (Gen. 6): the kernel moves to Linux 6.18.70, with five fixes from 6.18.71, including CVE-2026-157637. The protected virtual machines move to the same version.
+- Fairphone (Gen. 6): the kernel takes two TCP fixes from newer Linux versions, one of them for CVE-2026-157839. IPv4 and IPv6 data can no longer be mixed up.
+- Fairphone (Gen. 6): a system service that stops just as the phone wakes up no longer keeps the phone from sleeping until the next restart.
+- Fairphone (Gen. 6): hardware attestation can use certificates from Google, so other phones and apps can check that the phone is genuine and locked. Off by default. The setup asks about it, and phones that are already set up show a notification. It can also be turned on under Settings > Network & internet > Attestation key provisioning. The [risk](/documentation/attestation/#google-certificates) is explained first. The request goes through DiamaneOS's relay and names the phone model, the installed build and the security chip, but no IMEI, serial number or account. See the [privacy policy](/legal/#privacy).
+- Fairphone (Gen. 6): the camera, display, Wi-Fi and Bluetooth sound drivers check sizes before copying data, so malformed data can no longer overwrite kernel memory.
+- Fairphone (Gen. 6): protected video can play at Widevine L1, the hardware level, so streaming apps can offer HD quality. Off by default. Turn on attestation key provisioning first, then Protected video under Settings > Security & privacy > Exploit protection > Hardware video decoding. Each streaming app decides on the quality. Netflix has to be [set up again](/faq/#streaming-quality) if it was used before.
+- Fairphone (Gen. 6): apps can use MIDI and ask for the SIM card's secure element, and they can see the phone's verified boot, key storage version and tested graphics level, as on Fairphone's own system.
+- Fairphone (Gen. 6): the kernel no longer contains an exFAT driver. exFAT cards and drives are read in a protected virtual machine, so bugs in the kernel driver cannot be reached.
+- Fairphone (Gen. 6): with certificates from Google turned on, apps that ask only for Play Integrity's basic check work with sandboxed Google Play.
+- Fairphone (Gen. 6): old fingerprints from other systems no longer pile up in the phone's secure storage, where they could fill it, so that [adding a fingerprint failed](/faq/#fingerprint-storage). Those of some other Android systems are removed once after the update, the rest at the first start after a factory reset. Fingerprints from Fairphone OS are removed only when there is too little space for a new one.
+- Fairphone (Gen. 6): if deleting a fingerprint fails, the other fingerprints keep working.
+- Autofill: pictures in suggestions also show when they take longer to load, and opening the suggestions again no longer hides a suggestion or its picture.
+- HEVC video in a format that the software decoder cannot play shows an error in the app instead of loading forever.
+- Sandboxed Google Play: recent versions of Facebook, Instagram and Messenger no longer drop push notifications.
+- Fix for a memory error in drawing app windows, which could crash an app.
+- SD cards and USB drives:
+  - Folders with very many files are listed completely, and a drive with very many files keeps working.
+  - An SD card with errors is repaired even when the check takes longer. Such a card could stay read-only before.
+  - File times on FAT32 drives match the times shown on other devices.
+  - Removing a drive during a media scan no longer crashes or blocks the media storage service.
+- 108 more fixes, 233 in all, listed in the [patch repository](https://github.com/DiamaneOS/platform_patches):
+  - Apps in the background have fewer ways to open a screen over the app in use, for example through notifications, Quick Settings tiles or picture-in-picture.
+  - Bluetooth: headset connections are accepted only from paired devices, and older headsets and keyboards no longer pair with the PIN 0000 without a question. Apps without the Bluetooth permission see only masked addresses of audio devices.
+  - Settings asks before a Bluetooth PIN is shown and sent, and an app can turn on Bluetooth through Settings only with the right to do so.
+  - Calls: apps can add calls only for the current user and the user's profiles, and only through the app's own phone accounts.
+  - Messages, contacts and the call log: search suggestions, thread lookups and queries return only what the asking app and user may read.
+  - eSIM: only the eSIM manager can reach the part of the eSIM that manages profiles.
+  - Files and media: opening a file for writing and reading needs read access too, and the location is removed from more kinds of HEIF and AVIF photos.
+  - Sign-in: password and passkey requests made through autofill keep the address of the website, and safe mode uses only the system's own credential services.
+  - An app with a built-in updater can no longer grant the right to full screen notifications through an update.
+  - Work profiles: an interrupted removal of a device administrator is completed after a restart, and old password reset tokens are removed.
+  - Print services see only the print jobs for the service's own printers.
+  - HEVC video, MP3 audio, RAW photos and NFC tags with malformed data are handled safely.
+  - Windows with invalid sizes or positions are hidden or kept within the screen area allowed for the app.
+- Incoming calls during another call show the notification at once, and a call log entry without a number no longer crashes the Phone app.
+- Auditor 93.2 (9302). It comes only with this system update. Based on GrapheneOS Auditor 93:
+  - Fairphone (Gen. 6): Auditor checks the phone against Google's root, so the first check already proves a genuine, locked phone with DiamaneOS. For this, [attestation key provisioning](/documentation/attestation/#google-certificates) has to be on. If something is missing, Auditor says what.
+  - Pairings made without certificates from Google no longer work, on the phone and on the attestation server. Install this system update on both phones, turn on attestation key provisioning on each phone that should be checked, and pair the phones again. Auditor 93.1 cannot check a phone paired this way and shows "invalid verified boot key fingerprint". For remote verification, disable it in Auditor's menu and add the phone again.
+  - A phone with attestation key provisioning off can still check other phones.
+- Gallery: fewer columns on narrow screens, so thumbnails stay large enough.
+- Clock: the stopwatch buttons have the right colours in landscape.
+- From the GrapheneOS base:
+  - Apps without storage permissions can no longer read, change or move files of other apps by renaming or moving folders.
+  - Contact Scopes gives a restricted app a separate copy of the allowed contacts, which closes ways around the restriction.
+  - Bluetooth: fixes for crashes with watches, cars and headsets, for slow transfers to Bluetooth Low Energy devices and for damaged large packets.
+  - NFC: reading tags works again after every unlock, and a link on a tag opens directly in the app verified for that link. An app with "Launch via NFC" off is no longer started by a tag.
+  - The timers that turn off Wi-Fi and Bluetooth no longer cut off a connection that was just in use.
+  - Wi-Fi Direct and Wi-Fi Aware work in secondary users, work profiles and Private Space without the precise location permission.
+  - Fixes for system crashes around fingerprint lockout, switching users and artwork of media players.
+  - The value that detects stack overflows is read-only in every program, so an attack cannot replace the value.
+  - Kernel: a malicious USB audio device can no longer overflow kernel memory.
+  - End session in the power menu works without a delay.
+'''

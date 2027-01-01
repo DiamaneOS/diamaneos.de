@@ -17,7 +17,7 @@ The phone checks every OS image against this key. The install writes it to the p
 
 - A locked phone shows this ID on its yellow warning screen at each start. Another ID means it runs an OS signed with another key.
 - In an unpacked image set, `sha256sum avb_pkmd.bin` must print it.
-- Attestation reports the same value as the verified boot key.
+- Attestation reports the same value as the verified boot key. [App developers](/documentation/app-developers/) can compare it, or load it from a [signed list](/documentation/app-developers/#key-list).
 
 ## Factory images {#factory-images}
 
@@ -80,15 +80,4 @@ The App Store checks the app catalog it downloads against the signify key [apps.
 
 ```text
 RWRM77BKHPPXnI2+ijuXz5phnaGpVGZuK8R6GM7uX5Wonc/5YiLsiJF3
-```
-
-## Attestation release list {#attestation-release-list}
-
-Where the device maker cannot vouch for the first pairing, Auditor pairs a phone only if it reports exactly the values of a DiamaneOS release from this signed list. A modified build cannot be paired.
-
-- [release-list.pub.pem](/keys/release-list.pub.pem) is the list's P-256 signing key.
-- Each signature in the list names it by `keyId`, the SHA-256 of the key in DER form:
-
-```text
-0B0A4D2CD3680FF4F3993CA8A61CDA93417680F5151090154EDCD52655C7E4AB
 ```

@@ -5,12 +5,12 @@ notes = '''
 Changes since the 2026110600 release:
 
 - Based on GrapheneOS 2026111300.
-- Fairphone 6: the kernel moves to Linux 6.18.39 and takes 41 more fixes from newer Linux releases, among them CVE-2026-80668 and CVE-2026-72493. Most fix bugs that an app, a network or a Bluetooth or USB device could reach.
-- Fairphone 6: the kernel handles a failed mount or an unmount of an ext4 file system safely. This is a DiamaneOS fix for a memory bug there.
-- Fairphone 6: the kernel has two more protections against memory bugs. It stops if memory is mapped into a process in a way that must never happen, and it clears leftover values when a function returns. Cold app starts take about 3 % longer.
-- Fairphone 6: the kernel driver for the phone's secure area rejects bad buffer offsets, which keeps it inside its own buffer.
-- Fairphone 6: the device's kernel drivers build with stricter compiler checks, and the bugs those checks found are fixed.
-- Freed memory waits longer before it is used again, which makes use-after-free bugs harder to exploit. On the Fairphone 6 this uses about 230 MB more memory.
+- Fairphone (Gen. 6): the kernel moves to Linux 6.18.39 and takes 41 more fixes from newer Linux releases, among them CVE-2026-80668 and CVE-2026-72493. Most fix bugs that an app, a network or a Bluetooth or USB device could reach.
+- Fairphone (Gen. 6): the kernel handles a failed mount or an unmount of an ext4 file system safely. This is a DiamaneOS fix for a memory bug there.
+- Fairphone (Gen. 6): the kernel has two more protections against memory bugs. It stops if memory is mapped into a process in a way that must never happen, and it clears leftover values when a function returns. Cold app starts take about 3 % longer.
+- Fairphone (Gen. 6): the kernel driver for the phone's secure area rejects bad buffer offsets, which keeps it inside its own buffer.
+- Fairphone (Gen. 6): the device's kernel drivers build with stricter compiler checks, and the bugs those checks found are fixed.
+- Freed memory waits longer before it is used again, which makes use-after-free bugs harder to exploit. On the Fairphone (Gen. 6) this uses about 230 MB more memory.
 - 78 extra fixes and library updates. The [patch repository](https://github.com/DiamaneOS/platform_patches) lists them:
   - 43 in the Android framework, for example in autofill, content shared between apps, window capture, widgets, notifications, app installs and backups. They tighten what one app can do to another app or to the system.
   - Media: stricter checks in video and image decoding and in video encoding, so malformed input is handled safely.
@@ -19,10 +19,10 @@ Changes since the 2026110600 release:
   - Updated libraries for RAW photos and PDFs: DNG SDK 1.7.1, and a newer PDFium with Little CMS 2.19. They bring those projects' own fixes.
 - Dynamic System Updates is removed, which frees the memory of two idle processes and takes away a privileged installer. A locked phone could never start the images it downloads. DSU Loader is gone from Developer options.
 - Settings no longer crashes when another app opens one of its pages in the wrong way.
-- Fairphone 6: Fairphone Camera, Fairphone's own camera app, installs from the App Store. It has no network access, and its image processing runs in a separate sandboxed service. Pick Storage Scopes when it asks for photo access. The [FAQ](/faq/#fairphone-camera-storage) explains why. The [devices page](/devices/#fairphone-6) lists what works, how it is kept safe and its limits.
-- Fairphone 6: the phone starts 5 to 9 seconds faster. This fixes a delay that hit about half of all starts.
-- Fairphone 6: you can put in or take out a SIM without a restart. The phone asked for one before.
-- Fairphone 6: the install scripts now work on the US model too. They refused it before because it reports another name, `FP6_US`.
+- Fairphone (Gen. 6): Fairphone Camera, Fairphone's own camera app, installs from the App Store. It has no network access, and its image processing runs in a separate sandboxed service. Pick Storage Scopes when it asks for photo access. The [FAQ](/faq/#fairphone-camera-storage) explains why. The [devices page](/devices/#fairphone-6) lists what works, how it is kept safe and its limits.
+- Fairphone (Gen. 6): the phone starts 5 to 9 seconds faster. This fixes a delay that hit about half of all starts.
+- Fairphone (Gen. 6): you can put in or take out a SIM without a restart. The phone asked for one before.
+- Fairphone (Gen. 6): the install scripts now work on the US model too. They refused it before because it reports another name, `FP6_US`.
 - The phone saves battery in standby on Wi-Fi networks that give it no IPv4 address. It now ignores ARP requests there after the first minute.
 - eSIM manager: Check a code can now scan a QR code, so you can check a carrier's code without typing it.
 - Fixes:
@@ -45,7 +45,7 @@ Changes since the 2026110600 release:
   - The sandboxed Google Play compatibility config is updated to version 179.
   - Kernel: a use-after-free fix in FUSE, and SHA-1 is back for IPsec, which Wi-Fi calling needs with some carriers.
 - App Store 37.5 (3705):
-  - Fairphone 6: the App Store lists Fairphone Camera, Fairphone's own camera app, with the source "Fairphone (mirror)".
+  - Fairphone (Gen. 6): the App Store lists Fairphone Camera, Fairphone's own camera app, with the source "Fairphone (mirror)".
   - Fairphone Camera installs as Fairphone ships it. The App Store accepts it only with the signature it ships with and that signature's key history.
   - Updating the App Store no longer stops other installs. It finishes every other install before it installs its own update.
 - Camera 93.11 (9311), also available in the App Store:

@@ -6,8 +6,9 @@
 */ -}}
 {{- range hugo.Data.devices.devices }}
 {{- $name := .name }}
+{{- $id := .id }}
 {{- with .protected_vms }}
-<h3 id="protected-vms-{{ $name | urlize }}">{{ $name }}</h3>
+<h3 id="protected-vms-{{ $id }}">{{ $name }}</h3>
 <table>
 <thead><tr><th>Fact</th><th>On this device</th></tr></thead>
 <tbody>

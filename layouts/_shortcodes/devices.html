@@ -4,8 +4,12 @@
   either a one-line text or short points. Usage: {{< devices >}}
 */ -}}
 {{- range hugo.Data.devices.devices }}
-<h2 id="{{ .name | urlize }}">{{ .name }}</h2>
+{{- if not .id }}{{ errorf "devices: %q has no id" .name }}{{ end }}
+<h2 id="{{ .id }}">{{ .name }}</h2>
 <ul>
+{{- with .aka }}
+<li><strong>Also called:</strong> {{ . }}.</li>
+{{- end }}
 <li><strong>Codename:</strong> <code>{{ .codename }}</code>, for <a href="{{ "/build/#by-hand" | relURL }}">building DiamaneOS</a>.</li>
 {{- range .facts }}
 {{- $label := .label }}
@@ -30,6 +34,6 @@
 {{ end -}}
 </li>
 {{- end }}
-<li><strong>Limitations:</strong> what is missing or weaker on this device is in the <a href="{{ printf "/limitations/#%s" (.name | urlize) | relURL }}">known limitations</a>.</li>
+<li><strong>Limitations:</strong> what is missing or weaker on this device is in the <a href="{{ printf "/limitations/#%s" .id | relURL }}">known limitations</a>.</li>
 </ul>
 {{- end }}

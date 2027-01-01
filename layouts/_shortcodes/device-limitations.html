@@ -5,7 +5,7 @@
 */ -}}
 {{- range hugo.Data.devices.devices }}
 {{- $name := .name }}
-<h2 id="{{ .name | urlize }}">{{ .name }}</h2>
+<h2 id="{{ .id }}">{{ .name }}</h2>
 <ul>
 {{- range .limitations }}
 {{- if not (and .title .text) }}

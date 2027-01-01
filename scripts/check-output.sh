@@ -69,7 +69,7 @@ fi
 show() { cut -c1-160 | head -n 20 | sed 's/^/        /'; }
 
 # 0. Device names, a source check: adding a device must stay one entry in data/devices.toml.
-sed -n -E 's/^ *(name|codename) = "([^"]*)".*/\2/p' data/devices.toml >"$tmp/devices"
+sed -n -E 's/^ *(name|aka|codename) = "([^"]*)".*/\2/p' data/devices.toml >"$tmp/devices"
 if [ -s "$tmp/devices" ] && grep -rnwF -f "$tmp/devices" content layouts data \
     | grep -v -e '^data/devices\.toml:' -e '^data/releases/' >"$tmp/m"; then
   bad "a device is named outside data/devices.toml (pages say \"supported device\" and link to /devices/):"; show <"$tmp/m"

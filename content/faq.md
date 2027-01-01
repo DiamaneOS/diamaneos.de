@@ -18,51 +18,46 @@ In the setup wizard, choose **Reboot to bootloader**, connect the phone to your 
 
 Locking erases the phone, as unlocking does, and setup starts again.
 
-## Does a user build mean it is a signed release? {#user-builds}
-
-No. The `user` variant turns root debugging off. It does not decide how a build is signed, and a build flag or file name cannot prove who signed it. The [build guide](/build/) explains the difference.
-
-## Can my source build receive project updates? {#source-build-updates}
-
-No. A source build has no Updater, and it accepts only updates signed with the keys it was built with, Android's public test keys or your own. DiamaneOS's updates are signed with the project's key, so your build cannot install them. Install your next build over it, as the [build guide](/build/#updates-that-keep-data) describes. To switch to DiamaneOS's factory images, follow the [install guide](/install/), which erases the phone.
-
-## Where are the release notes for apps? {#app-release-notes}
-
-Apps the App Store takes from GrapheneOS's catalog come unchanged from GrapheneOS, through DiamaneOS's download servers. GrapheneOS's own apps publish their release notes as GitHub releases in [GrapheneOS's repositories](https://github.com/GrapheneOS).
-
-DiamaneOS's own [Camera](https://github.com/DiamaneOS/Camera), [App Store](https://github.com/DiamaneOS/AppStore) and [Auditor](https://github.com/DiamaneOS/Auditor) publish their release notes as GitHub releases in each repository. Their version tags are signed and named after the version code, such as `9308` for Camera.
-
-## What can the servers see? {#server-privacy}
-
-The host handling a request can see connection metadata, including your IP address and requested file or service. A VPN substitutes its exit address. DiamaneOS disables request logs. Providers have their own visibility and policies. See the [privacy policy](/legal/#privacy).
-
 ## What does the phone connect to by default? {#default-connections}
 
 Each goes to a DiamaneOS server and can be changed or switched off. Some exist only on devices whose hardware uses them, and Settings shows a choice only where it applies:
 
 - Internet connectivity checks and Certificate Transparency downloads: Settings > Network & internet.
-- Attestation key provisioning and Widevine provisioning, on devices whose secure hardware uses them: Settings > Network & internet. Widevine only connects when an app plays protected video.
+- Attestation key provisioning and Widevine provisioning, on devices whose secure hardware uses them: Settings > Network & internet. Where attestation key provisioning is off by default, nothing is sent until you turn it on. Widevine connects when an app plays protected video. With Protected video (Widevine L1) turned on, it also connects after a start until the phone has its certificate.
 - Satellite data (PSDS): Settings > Location.
 - Network time: Settings > System > Date & time > Set time automatically.
 - Network location is off by default: Settings > Location > Location services.
 
 System and app updates check DiamaneOS's download servers.
 
-## Which other connections can the phone make? {#other-connections}
+## How do I use RCS? {#rcs}
 
-SUPL speeds up a location fix with data from the mobile network's area. The phone's modem sends it through a DiamaneOS relay to Google. Change it or switch it off under Settings > Location.
+RCS chats work in Google Messages with sandboxed Google Play, in the Owner user.
 
-Calls, SMS and mobile data go through your carrier. Adding an eSIM contacts the carrier's eSIM server. The Vanadium browser fetches its components from GrapheneOS.
+1. Install Google Play services from the App Store and Google Messages from the Play Store.
+2. Make Google Messages the default SMS app.
+3. Allow **Phone** for Google Play services under Settings > Apps > Google Play services > Permissions.
+4. In Google Messages, turn on RCS under Settings > RCS chats.
 
-## Does attestation prove the phone has no malware? {#attestation-limits}
+Some networks check the SIM before RCS starts and stay on "Connecting" without it. For these, turn on **Allow ICC authentication with device identifiers** under Settings > Apps > Sandboxed Google Play > Play services special permissions. A notification points there when it is needed. Some carriers also need Google's Carrier Services app from the Play Store.
 
-No. It checks supported hardware-backed identity and boot-state properties against a trusted baseline. It does not prove the absence of every malicious app or vulnerability. A valid result also depends on the verifier and expected OS identity. See [attestation explained](/documentation/attestation/).
+If RCS stayed on "Connecting" before these steps, clear Google Messages' storage and restart the phone, so it tries again.
 
-## Why publish advertising opt-out files if the site has no ads? {#advertising-opt-out}
+If RCS shows "Connected" but chats still go out as SMS/MMS and RCS messages do not arrive, restart the phone.
 
-Someone could falsely claim to sell advertising for the DiamaneOS domain or apps. The site's [ads.txt](/ads.txt) and [app-ads.txt](/app-ads.txt) declare that no seller is authorised. Advertising systems that check these files can reject that falsely labelled inventory.
+## Why does a streaming app play only in low quality? {#streaming-quality}
 
-These files do not block ads in your browser. GrapheneOS's [sitewide advertising industry opt-out article](https://grapheneos.org/articles/sitewide-advertising-industry-opt-out) explains the purpose and limits of the standard.
+Many streaming services offer HD only to phones with hardware-protected video (Widevine L1), which is off by default. On phones that support it, turn it on under Settings > Security & privacy > Exploit protection > Hardware video decoding > Protected video. Each service decides on the quality, and some do not offer HD to every phone.
+
+Netflix keeps the level of its first start. If you used it before turning on Protected video, clear its storage once under Settings > Apps > Netflix > Storage & cache and sign in again. Downloads are lost.
+
+## Which storage choice should I pick for Fairphone Camera? {#fairphone-camera-storage}
+
+Pick [Storage Scopes](https://grapheneos.org/features#storage-scopes) when the app asks for photo access at its first start. Photos, videos and time-lapse then all work, and the app sees only the files it made itself.
+
+With "Allow all", the app can read every photo and video on the phone, and time-lapse recordings are still not saved. For a time-lapse the app first creates a working file that is not a photo or video. Android keeps the shared photo folders for photos and videos only. That way an app with photo access cannot hide other files among your pictures: whatever it stores there shows up in the gallery, where you can see and delete it. Fairphone Camera was built for full file access and needs that working file and Storage Scopes allows creating this working file without giving it full file access.
+
+You can switch later: Settings > Apps > Fairphone Camera > Permissions > Photos and videos > Storage Scopes.
 
 ## Is a microSD card encrypted? {#microsd}
 
@@ -81,6 +76,16 @@ The choice works whether eSIM support is on or off. Settings > System > Reset op
 The box appears once an eSIM has been added since DiamaneOS was last installed. Otherwise turn on developer options by tapping **Build number** seven times under Settings > About phone. The box then appears, and it erases every eSIM on the phone.
 
 A duress PIN or password always erases every eSIM, also while eSIM support is off.
+
+## Why does adding a fingerprint fail at the last step? {#fingerprint-storage}
+
+The phone keeps fingerprints in a small storage area that installing an OS does not erase. Fingerprints from an earlier OS can fill it. Adding one then stops at the last step, and a new one can be gone after the next restart.
+
+DiamaneOS removes what other custom systems left there. Fingerprints from the stock OS are removed only when there is too little space for a new one, at the next restart. So restart the phone and try again.
+
+If it still fails, take a bug report right after the failed try (Settings > System > Developer options > Bug report) and [report the problem](#reporting-problems). Name the OS that was on the phone before. The bug report holds personal data, so do not attach it to a public issue. A factory reset can make room, but it erases everything on the phone.
+
+Do not erase or flash the `persist` partition, even if a guide elsewhere suggests it. It also holds calibration data of this one phone that cannot be restored from a download.
 
 ## Why do Bluetooth and Wi-Fi stay on in airplane mode? {#airplane-mode}
 
@@ -102,28 +107,11 @@ Bluetooth turns off after 10 minutes without a connected device. Bluetooth that 
 
 To change this, choose another time or **Never** under Settings > Security & privacy > Exploit protection > Turn off Bluetooth automatically.
 
-## How do I use RCS? {#rcs}
+## Why does a video stay black or not play? {#unsupported-video}
 
-RCS chats work in Google Messages with sandboxed Google Play, in the Owner user.
+By default, Android's sandboxed software decoders play all video, and they cannot handle every format. 10-bit HEVC, which many phones use for HDR videos, is missing.
 
-1. Install Google Play services from the App Store and Google Messages from the Play Store.
-2. Make Google Messages the default SMS app.
-3. Allow **Phone** for Google Play services under Settings > Apps > Google Play services > Permissions.
-4. In Google Messages, turn on RCS under Settings > RCS chats.
-
-Some networks check the SIM before RCS starts and stay on "Connecting" without it. For these, turn on **Allow ICC authentication with device identifiers** under Settings > Apps > Sandboxed Google Play > Play services special permissions. A notification points there when it is needed. Some carriers also need Google's Carrier Services app from the Play Store.
-
-If RCS stayed on "Connecting" before these steps, clear Google Messages' storage and restart the phone, so it tries again.
-
-If RCS shows "Connected" but chats still go out as SMS/MMS and RCS messages do not arrive, restart the phone.
-
-## Which storage choice should I pick for Fairphone Camera? {#fairphone-camera-storage}
-
-Pick [Storage Scopes](https://grapheneos.org/features#storage-scopes) when the app asks for photo access at its first start. Photos, videos and time-lapse then all work, and the app sees only the files it made itself.
-
-With "Allow all", the app can read every photo and video on the phone, and time-lapse recordings are still not saved. For a time-lapse the app first creates a working file that is not a photo or video. Android keeps the shared photo folders for photos and videos only. That way an app with photo access cannot hide other files among your pictures: whatever it stores there shows up in the gallery, where you can see and delete it. Fairphone Camera was built for full file access and needs that working file and Storage Scopes allows creating this working file without giving it full file access.
-
-You can switch later: Settings > Apps > Fairphone Camera > Permissions > Photos and videos > Storage Scopes.
+To play such a video, open Settings > Security & privacy > Exploit protection > Hardware video decoding, choose Selected apps and restart the phone. Then allow the app that plays the video under Settings > Apps > *app* > Hardware video decoding. The hardware decoder is the chip maker's closed code, so allow it only for apps that need it.
 
 ## What does Communication scope do, and when should I use a profile instead? {#app-communication-scopes}
 

@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
 """Check the public keys in static/keys/ against the values the pages print."""
 
-import base64
 import hashlib
+import json
 from pathlib import Path
 import re
 import struct
 import subprocess
 import sys
 import tempfile
+import time
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = {"avb_pkmd.bin", "avb.pub.pem", "factory.allowed_signers", "factory.allowed_signers.ed25519.sig", "apps.0.pub",
-         "release-list.pub.pem"}
+         "attestation.json", "attestation.json.sig"}
 
 
 def require(condition, message):
@@ -26,11 +27,6 @@ def run(args):
     return result.stdout
 
 
-def pem_der(path):
-    body = path.read_text().split("-----BEGIN PUBLIC KEY-----\n", 1)[1].split("-----END PUBLIC KEY-----", 1)[0]
-    return base64.b64decode("".join(body.split()), validate=True)
-
-
 def check(output):
     keys, built = ROOT / "static/keys", output / "keys"
     for base in (keys, built):
@@ -42,6 +38,7 @@ def check(output):
     page = (ROOT / "content/documentation/keys.md").read_text()
     install = (ROOT / "content/install/cli.md").read_text()
     chooser = (ROOT / "content/install.md").read_text()
+    developers = (ROOT / "content/documentation/app-developers.md").read_text()
 
     # avb_pkmd.bin is the PEM key in AVB's binary form: bit length, n0inv, modulus, r^2 mod n.
     avb = (keys / "avb_pkmd.bin").read_bytes()
@@ -53,7 +50,7 @@ def check(output):
     require((n0inv * modulus) % 2**32 == 2**32 - 1, "avb_pkmd.bin has a wrong n0inv")
     require(int.from_bytes(avb[8 + size:], "big") == pow(2, 2 * bits, modulus), "avb_pkmd.bin has a wrong r^2")
     avb_id = hashlib.sha256(avb).hexdigest()
-    require(all(avb_id in text for text in (page, install, chooser)), "A page lacks the verified boot key ID")
+    require(all(avb_id in text for text in (page, install, chooser, developers)), "A page lacks the verified boot key ID")
 
     # The P-521 key first, then the Ed25519 key before it, which signed the file as the proof of the change.
     signers = (keys / "factory.allowed_signers").read_text()
@@ -76,17 +73,35 @@ def check(output):
                                     input=data.encode(), capture_output=True)
             require((result.returncode == 0) == ok, "The rotation proof does not verify with the Ed25519 key alone")
 
+    # The signed list of verified boot keys for app servers. They refuse a list older than the one they have, so one
+    # with a time in the future would lock out every later list.
+    def signed(trusted, data, namespace):
+        with tempfile.TemporaryDirectory() as temp:
+            (Path(temp) / "trusted").write_text(trusted + "\n")
+            return subprocess.run(["ssh-keygen", "-Y", "verify", "-f", str(Path(temp) / "trusted"), "-I", "diamaneos",
+                                   "-n", namespace, "-s", str(keys / "attestation.json.sig")],
+                                  input=data, capture_output=True).returncode == 0
+    data = (keys / "attestation.json").read_bytes()
+    require(signed(current, data, "attestation keys"), "attestation.json is not signed with the P-521 factory key")
+    require(not signed(earlier, data, "attestation keys") and not signed(current, data + b" ", "attestation keys")
+            and not signed(current, data, "factory images"), "The signature of attestation.json passes for something else")
+    listed = json.loads(data)
+    require(isinstance(listed, dict) and set(listed) == {"verifiedBootKeys", "timestamp"}, "attestation.json has other fields")
+    require(listed["verifiedBootKeys"] == [avb_id], "attestation.json does not list exactly the verified boot key")
+    require(type(listed["timestamp"]) is int and 1798000000 < listed["timestamp"] <= time.time(),
+            "attestation.json has no valid time, or one in the future")
+    example = f"echo '{current}' > factory.p521"
+    require(example in developers and prints[0] in developers and prints[1] not in developers,
+            "The page for app developers lacks the current factory key")
+
     catalog = (keys / "apps.0.pub").read_text().splitlines()
     require(len(catalog) == 2 and catalog[0] == "untrusted comment: signify public key", "apps.0.pub is not a signify key")
     require(catalog[1] in page, "The page lacks the catalog key")
 
-    key_id = hashlib.sha256(pem_der(keys / "release-list.pub.pem")).hexdigest().upper()
-    require(key_id in page, "The page lacks the release list keyId")
-
     conf = (ROOT / "server/nginx/website.conf").read_text()
     allowed = re.search(r"\^/keys/\(\?:([^)]*)\)\$", conf)
     require(allowed and set(allowed.group(1).replace("\\.", ".").split("|")) == FILES, "nginx /keys/ list differs from static/keys/")
-    print(f"ok    {len(FILES)} public key files: exact output copies, AVB forms agree, the rotation proof verifies, the pages print their IDs, nginx lists them")
+    print(f"ok    {len(FILES)} public key files: exact output copies, AVB forms agree, the rotation proof and the list of boot keys verify, the pages print their IDs, nginx lists them")
 
 
 if __name__ == "__main__":

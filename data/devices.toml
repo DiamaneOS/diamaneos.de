@@ -4,7 +4,9 @@
 # "codenames" shortcode. Other pages say "supported device" and link to
 # /devices/. Adding a device is one entry here.
 #
-# name      the device's name and its heading on the devices page
+# name      the device's name as its maker writes it, and its heading on the devices page
+# id        the anchor of its sections, as in /devices/#id. Never changes, so links keep working
+# aka       another common name, shown under the heading so that people find the device
 # codename  the build codename, as in `lunch <codename>-cur-user`
 # facts     what to know before installing and for the stock OS, in Markdown.
 #           Around 45 words each, no semicolons.
@@ -19,7 +21,9 @@
 #           device (text). A device without them fails the site build.
 
 [[devices]]
-  name = "Fairphone 6"
+  name = "Fairphone (Gen. 6)"
+  id = "fairphone-6"
+  aka = "Fairphone 6"
   codename = "FP6"
   [[devices.facts]]
     label = "Models"
@@ -66,11 +70,11 @@
     title = "No memory tagging."
     text = "Memory bugs are easier to exploit than on phones that have it."
   [[devices.limitations]]
-    title = "Protected video at software level only."
-    text = "DiamaneOS uses Widevine L3, the software level, for protected video. Streaming apps can limit its quality, often to standard definition."
+    title = "Protected video at software level by default."
+    text = "DiamaneOS uses Widevine L3, the software level, until Protected video is turned on under Settings > Security & privacy > Exploit protection > Hardware video decoding. Streaming apps can limit its quality, often to standard definition. With Widevine L1, the phone writes to its secure storage at every start and whenever apps use Widevine, as it does with Fairphone's own system. Losing power during such a write could cost the phone hardware attestation for good."
   [[devices.limitations]]
-    title = "Auditor relies on its first pairing."
-    text = "Every check is genuine hardware attestation from the phone's secure area. The device maker cannot vouch for the first pairing, so it is only as trustworthy as the phone was at that moment. After a reset, the phone must be paired again."
+    title = "Certificates from Google are off by default."
+    text = "Until attestation key provisioning is turned on under Settings > Network & internet, Auditor cannot be paired to check the phone, and Google's Play Integrity check gives no verdict. Turning it on writes to the phone's secure storage once. Losing power at that moment could cost the phone hardware attestation for good, even with Fairphone's own system ([attestation](/documentation/attestation/#google-certificates))."
   [[devices.limitations]]
     title = "Only protected virtual machines."
     text = "The phone's firmware refuses ordinary virtual machines, such as a Linux terminal. DiamaneOS starts only protected ones, for its own use ([protected VMs](/documentation/protected-vms/))."
@@ -105,4 +109,4 @@
       text = "not available. Protected VMs are the main barrier between untrusted images or storage filesystems and the system."
     [[devices.protected_vms.facts]]
       label = "Memory and VM limits"
-      text = "512 MiB reserved at boot (about 700 MB less available memory after boot, 6,875 MiB total kernel memory, about 2.0 GiB steady-state available). Holds the 298 MiB decoder VM with 214 MiB free for drive or FAT-repair VMs (up to 204 MiB). The kernel caps all concurrent VMs at 10,000 memory pieces and 1,800 stage-2 page tables, and keeps the final 4 KiB page below 4 GiB out of Linux as `no-map`."
+      text = "512 MiB reserved at boot (about 700 MB less available memory after boot, 6,875 MiB total kernel memory, about 2.0 GiB steady-state available). Holds the 298 MiB decoder VM with 214 MiB free for drive or FAT-repair VMs (up to 204 MiB). The kernel caps all concurrent VMs at 9,500 memory pieces and 1,600 stage-2 page tables, and keeps the final 4 KiB page below 4 GiB out of Linux as `no-map`."

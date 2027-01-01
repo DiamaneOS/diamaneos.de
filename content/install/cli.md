@@ -13,6 +13,7 @@ This guide installs DiamaneOS with fastboot and the install script of the factor
 - A [supported device](/devices/) whose bootloader can be unlocked.
 - A computer with Linux, macOS or Windows, and a USB data cable. Connect the phone directly, not through a hub.
 - Back up your data. Unlocking, installing and locking each erase the phone.
+- In the current OS, delete all fingerprints of every user and profile before you unlock the bootloader. They stay on the phone through the install and take up space there.
 - In the stock OS, note the build number under Settings > About phone. You need it before installing.
 
 ## Enabling OEM unlocking

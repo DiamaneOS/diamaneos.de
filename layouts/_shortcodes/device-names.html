@@ -1,0 +1,2 @@
+{{- /* The names of the supported devices in running text, from data/devices.toml. Usage: {{< device-names >}} */ -}}
+{{- $names := slice }}{{ range hugo.Data.devices.devices }}{{ $names = $names | append .name }}{{ end }}{{ delimit $names ", " " and " -}}

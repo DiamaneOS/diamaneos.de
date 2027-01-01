@@ -39,7 +39,6 @@ The offline computer does not take a build on trust.
 | Factory | Factory images and the release record |
 | App keys | App Store, Camera and Auditor, one key each |
 | Catalog | The list of apps the App Store offers |
-| Release list | The releases Auditor will pair a phone with |
 | Source | Commits and tags in the source code. This one is used on a developer computer, not offline. |
 
 The public halves are on [Public keys](/documentation/keys/).
@@ -54,7 +53,7 @@ The two download servers only hand out files. They hold no keys, so they cannot 
 - **Pinned connections.** Downloads use TLS pinned to the two servers, and redirects are refused.
 - **No going back.** The Updater only installs newer builds. At every start, verified boot also refuses a system older than the newest security patch date the phone has seen. Two releases with the same patch date count as equal there, as on Android.
 
-What a server can still do: see who downloads what, and hold an update back for a while. It cannot change one. [What can the servers see?](/faq/#server-privacy)
+What a server can still do: see who downloads what, and hold an update back for a while. It cannot change one. The [privacy policy](/legal/#privacy) lists what the servers can see.
 
 ## Check it yourself
 

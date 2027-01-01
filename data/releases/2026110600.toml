@@ -5,14 +5,14 @@ notes = '''
 Changes since the 2026102500 release:
 
 - Android security patch level 2026-11-01, based on GrapheneOS 2026110200.
-- Fairphone 6: firmware and vendor files from the device maker's FP6.QREL.16.115.0 release, with its 2026-10-05 security patch level.
-- Fairphone 6: the kernel moves from Linux 6.1 to Linux 6.18. Binder is now the Rust driver, and the kernel no longer has TIPC.
-- Fairphone 6: kernel lockdown runs at the integrity level, as Android's memory statistics need it, and RANDSTRUCT is off because the kernel's Rust code needs it off.
-- Fairphone 6: the new kernel carries 151 backports from newer Linux releases, 91 of them with a CVE, and not all were open on the old kernel. Those that were include blind TCP resets (CVE-2026-68118) and old TCP ACKs (CVE-2026-98255).
-- Fairphone 6: fixes for a rejected Wi-Fi association (CVE-2026-65073) and the display's dynamic metadata (CVE-2026-66114).
-- Fairphone 6: a remote processor can send QRTR messages only as the node it first named, so Wi-Fi or DSP firmware can't pose as a running modem.
+- Fairphone (Gen. 6): firmware and vendor files from the device maker's FP6.QREL.16.115.0 release, with its 2026-10-05 security patch level.
+- Fairphone (Gen. 6): the kernel moves from Linux 6.1 to Linux 6.18. Binder is now the Rust driver, and the kernel no longer has TIPC.
+- Fairphone (Gen. 6): kernel lockdown runs at the integrity level, as Android's memory statistics need it, and RANDSTRUCT is off because the kernel's Rust code needs it off.
+- Fairphone (Gen. 6): the new kernel carries 151 backports from newer Linux releases, 91 of them with a CVE, and not all were open on the old kernel. Those that were include blind TCP resets (CVE-2026-68118) and old TCP ACKs (CVE-2026-98255).
+- Fairphone (Gen. 6): fixes for a rejected Wi-Fi association (CVE-2026-65073) and the display's dynamic metadata (CVE-2026-66114).
+- Fairphone (Gen. 6): a remote processor can send QRTR messages only as the node it first named, so Wi-Fi or DSP firmware can't pose as a running modem.
 - The widget permission dialog now names the widget for every widget category and for work profiles, and refuses a widget with no name.
-- Fairphone 6: mobile data runs on open code. The Rust daemon `datad` and two open libraries replace the closed `nicmd` and its libraries. A second daemon, `wlantunneld`, holds the keys of the Wi-Fi calling tunnel under its own user.
+- Fairphone (Gen. 6): mobile data runs on open code. The Rust daemon `datad` and two open libraries replace the closed `nicmd` and its libraries. A second daemon, `wlantunneld`, holds the keys of the Wi-Fi calling tunnel under its own user.
 - Moments switch:
   - Camera and microphone off reaches the kernel as soon as you choose it. Taking a sensor out of the block still needs a restart.
   - While the switch holds Lockdown, every unlock needs your PIN, pattern or password.
@@ -25,17 +25,17 @@ Changes since the 2026102500 release:
 - Turn off NFC automatically, a new choice on the NFC page, off by default. NFC turns off after the chosen time once the screen is off and nothing uses it.
 - Tap to wake:
   - A Pocket check switch under Tap to wake, on by default. Off, a tap wakes the phone at once and uses less battery with the screen off.
-  - Fairphone 6: taps work right after the screen turns off, and a double tap made before the phone listens is no longer lost.
+  - Fairphone (Gen. 6): taps work right after the screen turns off, and a double tap made before the phone listens is no longer lost.
   - Turning on a tap setting while the phone sleeps works at once, not after the next screen off.
-  - Fairphone 6: lock screen swipes are no longer taken for pocket touches.
+  - Fairphone (Gen. 6): lock screen swipes are no longer taken for pocket touches.
   - The tap proximity sensor is read five times a second instead of fifty, and only while a tap sensor listens, so the phone reaches its deepest sleep.
-- Fairphone 6: the screen holds at least 30 Hz while it is on, so content that starts moving by itself starts smoothly. Doze, the always-on display and battery saver keep 10 Hz.
+- Fairphone (Gen. 6): the screen holds at least 30 Hz while it is on, so content that starts moving by itself starts smoothly. Doze, the always-on display and battery saver keep 10 Hz.
 - Dimming before the screen timeout and automatic brightness changes no longer show visible steps.
-- Fairphone 6: USB headsets and USB audio devices play sound.
-- Fairphone 6: flashlight strength levels now change the torch's brightness.
-- Fairphone 6: USB-C port Off also ends a running alternate mode, and a USB function waits for the port's data setting before it connects.
-- Fairphone 6: Wi-Fi suspend requests now reach the driver.
-- Fairphone 6: when a slot switch fails, the rollback restores the slot that was active, so the partition table and the boot disk stay in step.
+- Fairphone (Gen. 6): USB headsets and USB audio devices play sound.
+- Fairphone (Gen. 6): flashlight strength levels now change the torch's brightness.
+- Fairphone (Gen. 6): USB-C port Off also ends a running alternate mode, and a USB function waits for the port's data setting before it connects.
+- Fairphone (Gen. 6): Wi-Fi suspend requests now reach the driver.
+- Fairphone (Gen. 6): when a slot switch fails, the rollback restores the slot that was active, so the partition table and the boot disk stay in step.
 - eSIM manager: the confirmation dialog scrolls and shows server text without control, format or invisible characters. A package that changes what the profile can do, or that can't be read, is refused. Profile data, host names and codes are read one strict way only. Each server request has an overall deadline, and Stop closes the connection.
 - eSIM manager: after a download, every notification the carrier asked for is sent, and the one for turning a profile on is retried while the eSIM restarts.
 - Hardening: DiamaneOS's own native modules stop on integer overflow, out-of-bounds access and, where the code allows, CFI errors. The modem file server limits what a remote processor can use up. The IMS broker answers invalid requests without keeping a retry. Apps can no longer read live memory and cache frequencies.

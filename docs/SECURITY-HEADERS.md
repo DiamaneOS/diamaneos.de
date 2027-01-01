@@ -100,7 +100,7 @@ An SVG loaded as an image cannot run scripts anyway. `sandbox` and `default-src 
 
 ## Public keys
 
-`/keys/` serves only the files its location in `server/nginx/website.conf` lists: `avb_pkmd.bin` as `application/octet-stream`, the others as `text/plain; charset=utf-8`. Any other name there returns 404. Copy the files byte for byte (`.gitattributes`).
+`/keys/` serves only the files its location in `server/nginx/website.conf` lists: `avb_pkmd.bin` as `application/octet-stream`, `attestation.json` as `application/json`, the others as `text/plain; charset=utf-8`. Any other name there returns 404. Copy the files byte for byte (`.gitattributes`).
 
 ## Not sent
 

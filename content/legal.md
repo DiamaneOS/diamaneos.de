@@ -58,12 +58,15 @@ The satellite and Certificate Transparency services fetch public files from Qual
 
 Relays pass other requests on to fixed destinations:
 
-- Attestation-key provisioning goes to Google: a request with keys unique to the phone, needed for hardware attestation.
-- Widevine provisioning goes to Google: a device certificate request, sent only when an app plays protected video.
-- SUPL goes to Google: the positioning messages of the phone's modem, which can include the current cell and device identifiers.
+- Attestation-key provisioning goes through a DiamaneOS relay to Google: the phone model, the installed build and its patch levels, whether the phone is locked, new public keys, a random number of the provisioning app and the identity of the phone's security chip, which stays the same after a factory reset. It contains no IMEI, serial number or account. The phone sends it only while attestation key provisioning is turned on. Afterwards it confirms the result to Google. If something failed, that holds the error and can hold the new certificates.
+- Widevine provisioning goes through a DiamaneOS relay to Google: a request for a certificate when an app first plays protected video. Android gives the app the relay's address, but an app can use another one. The request holds the phone's manufacturer, model and processor, the installed build, the version of Widevine and an ID that differs for each app but stays the same for that app. At the software level (Widevine L3), which is the default, a closed Widevine library makes the request. It can read the phone's serial number, which is standard Android behaviour and not something DiamaneOS adds. Whether it uses it is not known.
+- With Protected video (Widevine L1) turned on, the phone also sends a Widevine request through that relay by itself after a start until it has its certificate. That request holds the phone's manufacturer, model and processor, the installed build and its patch levels, the version of Widevine, whether the phone is locked, how often protected video was used since Widevine's secure app started, a new public key, a stored counter that can make the phone recognisable and the identity of the phone's security chip, which only Google can read. It contains no IMEI, serial number, account or app names. A later request, when an app first plays protected video, also holds that certificate.
+- SUPL goes through a DiamaneOS relay to Google: the positioning messages of the phone's modem, which can include the current cell and device identifiers.
 - Network location goes to Apple, only when you choose an Apple option, which is off by default: nearby Wi-Fi and cellular identifiers, with no account or phone identifier.
 
 The relays remove cookies and the headers that carry your IP address, so Google and Apple see the relay's address instead of yours. Other headers, such as the user agent, which can name the phone model and Android version, are passed on. The relays decrypt the requests and can process their contents in memory. They do not remove identifiers inside a native message or make it anonymous. They keep no cache or history of these requests.
+
+Some settings also offer the provider's own server. If you choose it, the phone connects to it directly, without a DiamaneOS relay, and the provider sees the phone's IP address.
 
 DNS checks use the resolver selected on the phone and the authoritative DNS of INWX. Those providers can receive DNS queries. An OpenStreetMap geocoding service, when selected, is contacted directly, without a DiamaneOS relay. It receives the phone's IP address and the lookup text or coordinates.
 
