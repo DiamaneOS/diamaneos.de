@@ -76,8 +76,8 @@
     title = "Fastboot Mode does not clear memory."
     text = "The bootloader does not clear memory when it starts Fastboot Mode. Every restart is a full power reset, also one forced with the bootloader keys, and in tests nothing that was in memory survived one."
   [[devices.limitations]]
-    title = "Firmware fixes come from the device maker."
-    text = "The bootloader, modem and other firmware are closed and come from the device maker and Qualcomm. DiamaneOS cannot fix them. Fixes arrive with the device maker's releases."
+    title = "Firmware fixes come from Fairphone."
+    text = "The bootloader, modem and other firmware are closed and come from Fairphone and Qualcomm. DiamaneOS cannot fix them. Fixes arrive with Fairphone's releases."
   [[devices.limitations]]
     title = "USB-C Off is not a full switch-off."
     text = "With the USB-C port set to Off, the phone exchanges no data and does not charge. A charger or other USB-C device can still detect the phone, because the charging chip's own firmware keeps that part on. The phone also charges for a few seconds each time it starts."
