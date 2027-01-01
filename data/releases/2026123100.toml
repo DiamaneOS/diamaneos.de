@@ -43,7 +43,7 @@ Changes since the 2026121300 release:
 - Incoming calls during another call show the notification at once, and a call log entry without a number no longer crashes the Phone app.
 - Auditor 93.2 (9302). It comes only with this system update. Based on GrapheneOS Auditor 93:
   - Fairphone (Gen. 6): Auditor checks the phone against Google's root, so the first check already proves a genuine, locked phone with DiamaneOS. For this, [attestation key provisioning](/documentation/attestation/#google-certificates) has to be on. If something is missing, Auditor says what.
-  - Pairings made without certificates from Google no longer work, on the phone and on the attestation server. Install this system update on both phones, turn on attestation key provisioning on each phone that should be checked, and pair the phones again. Auditor 93.1 cannot check a phone paired this way and shows "invalid verified boot key fingerprint". For remote verification, disable it in Auditor's menu and add the phone again.
+  - Pairings made without certificates from Google no longer work, on the phone and on the attestation server. After the update, turn on attestation key provisioning on each phone that should be checked, and pair it again. A phone that checks yours needs this update too, because Auditor 93.1 cannot check a phone paired this way and shows "invalid verified boot key fingerprint". For remote verification, disable it in Auditor's menu and add the phone again.
   - A phone with attestation key provisioning off can still check other phones.
 - Gallery: fewer columns on narrow screens, so thumbnails stay large enough.
 - Clock: the stopwatch buttons have the right colours in landscape.
