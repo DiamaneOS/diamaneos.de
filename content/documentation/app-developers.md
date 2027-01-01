@@ -46,6 +46,7 @@ The [sample app and server](https://github.com/DiamaneOS/SampleAttestationApp) s
 
 1. [Accept certified, locked phones](https://github.com/DiamaneOS/SampleAttestationApp/commit/ea3127e49923ddf430d71b76c5d0d7aebf1450b7)
 2. [Accept DiamaneOS as well, by its verified boot key](https://github.com/DiamaneOS/SampleAttestationApp/commit/b4cabaa2a5e66e4ce69113229c7857ba7f05a764)
+3. [Load the accepted keys from the signed list](https://github.com/DiamaneOS/SampleAttestationApp/commit/d9681b53d553cacfabea13fee6f7d1a041d0f3f3), described in the next section
 
 ## Signed key list {#key-list}
 
@@ -68,6 +69,8 @@ It must print `Good "attestation keys" signature for diamaneos with ECDSA key SH
 - **Refuse an older list.** If `timestamp` is lower than in the last accepted list, keep that one.
 - **Keep the last accepted list** when a download or a check fails, and across restarts. Start a new server with a list that ships with it.
 - **Use it only for `SelfSigned`.** Certified systems are recognised by `Verified`, not by this list.
+
+In the sample server, [`BootKeys.kt`](https://github.com/DiamaneOS/SampleAttestationApp/blob/d9681b53d553cacfabea13fee6f7d1a041d0f3f3/server/src/main/kotlin/de/diamaneos/attestationsample/server/BootKeys.kt) loads the list and follows these rules, and [`SshSigner.kt`](https://github.com/DiamaneOS/SampleAttestationApp/blob/d9681b53d553cacfabea13fee6f7d1a041d0f3f3/server/src/main/kotlin/de/diamaneos/attestationsample/server/SshSigner.kt) checks the signature without calling `ssh-keygen`. [`KeyAttestationCheck.kt`](https://github.com/DiamaneOS/SampleAttestationApp/blob/d9681b53d553cacfabea13fee6f7d1a041d0f3f3/server/src/main/kotlin/de/diamaneos/attestationsample/server/KeyAttestationCheck.kt) then compares the phone's `verifiedBootKey` with the loaded keys.
 
 ## Together with Play Integrity {#play-integrity}
 
