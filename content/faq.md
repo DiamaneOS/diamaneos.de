@@ -95,6 +95,12 @@ Bluetooth also stays on while headphones or another media device are connected.
 
 To have airplane mode turn them off again, turn on airplane mode and then turn off Bluetooth or Wi-Fi. The phone remembers that too.
 
+## Does the microphone work in emergency calls with the Moments switch down? {#moments-emergency-calls}
+
+Not with the switch action **Camera and microphone off**. The kernel keeps the built-in microphones off while the switch is down, and it cannot tell an emergency call from any other call.
+
+The phone then vibrates and shows **Slide the switch up** over the call. Sliding the switch up turns the microphones back on. The same message appears in any call within five minutes after an emergency call, in case the emergency service calls back.
+
 ## Why did my phone restart by itself? {#auto-reboot}
 
 Auto reboot restarts the phone when it has not been unlocked for 12 hours. The restart puts your data back at rest, encrypted with keys that only your PIN, pattern, password or passphrase unlocks. Until the next unlock, the data is far harder to get at, even with an exploit.

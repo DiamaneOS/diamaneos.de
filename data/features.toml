@@ -31,7 +31,7 @@
   [[groups.items]]
     title = "Camera and microphone off"
     anchor = "additions"
-    text = "With this switch action, the kernel blocks the built-in cameras and microphones while the switch is down. No Android setting or app can lift the block, so nothing can watch or listen, not even an app that got past Android's own controls. It starts as soon as you choose the action. If the kernel can't take it yet, Settings asks for a restart, and until then Android's own block applies, also on a locked phone. After another choice, the kernel keeps its block until the next restart. It is not a hardware kill switch."
+    text = "With this switch action, the kernel blocks the built-in cameras and microphones while the switch is down. No Android setting or app can lift the block, so nothing can watch or listen, not even an app that got past Android's own controls. The block also holds during emergency calls, where the phone tells you to slide the switch up ([FAQ](/faq/#moments-emergency-calls)). It starts as soon as you choose the action. If the kernel can't take it yet, Settings asks for a restart, and until then Android's own block applies, also on a locked phone. After another choice, the kernel keeps its block until the next restart. It is not a hardware kill switch."
     status = "tested"
   [[groups.items]]
     title = "Images decoded in sealed VMs"
